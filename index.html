@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relddo</title>
+<meta name="claude:search" content="Relddo is an all-in-one web studio that mixes code repositories, a visual block-based site builder, a logo maker and static site hosting. People sign in, create repos, code pages in an editor with an AI assistant, invite friends as collaborators, customize a public profile and deploy sites to a live link. Dark interface with violet and cyan accents, similar to GitHub plus Google Sites, Canva and Firebase.">
+<style>
+:root{--bg:#0b0d12;--p:#12151d;--p2:#181c26;--ln:#252b38;--tx:#e8ebf2;--mu:#8a93a8;--ac:#7c5cff;--ac2:#22d3ee;--ok:#34d399;--bad:#f87171;--r:12px;color-scheme:dark;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font-size:14.5px;line-height:1.5;overflow-x:clip}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn{background:var(--p2);border:1px solid var(--ln);padding:8px 14px;border-radius:9px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.btn:hover{border-color:#3a4256}.btn:focus-visible,.in:focus-visible{outline:2px solid var(--ac2);outline-offset:1px}
+.btn.pri{background:linear-gradient(135deg,var(--ac),#5b8cff);border-color:transparent;color:#fff;font-weight:600}
+.btn.sm{padding:5px 10px;font-size:12.5px}.btn.bad{color:var(--bad)}.btn.ghost{background:transparent;border-color:transparent}
+.in{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:9px;padding:9px 11px;outline:none;font-size:15px}
+.in:focus{border-color:var(--ac)}
+label.f{display:block;margin:12px 0 5px;color:var(--mu);font-size:12.5px}
+h1,h2,h3{margin:0 0 10px;letter-spacing:-.3px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:10px 16px;background:rgba(11,13,18,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.3px;margin-right:10px}
+.mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;flex:none}
+.nav a{padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--mu)}
+.nav a.on,.nav a:hover{color:var(--tx);background:var(--p2)}
+.sp{flex:1}
+main{max-width:1240px;margin:0 auto;padding:22px 16px 60px}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:var(--r);padding:18px}
+.mute{color:var(--mu)}.small{font-size:12.5px}.mono{font-family:ui-monospace,Menlo,monospace}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--ln);color:var(--mu);white-space:nowrap}
+.tag.live{color:var(--ok);border-color:#34d39955}
+.badge{background:var(--bad);color:#fff;border-radius:99px;font-size:10.5px;padding:1px 6px;margin-left:4px}
+.av{border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.row{display:flex;align-items:center;gap:10px}
+.list>*{padding:12px 0;border-bottom:1px solid var(--ln)}.list>*:last-child{border:0}
+.i{flex:none;vertical-align:-3px}
+.tag{display:inline-flex;align-items:center;gap:4px}.tag .i{vertical-align:0}
+.tag.live::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.dot.on{width:7px;height:7px;border-radius:50%;background:var(--ac2);flex:none;align-self:center}
+.err{color:var(--bad);font-size:13px;min-height:1em;margin:8px 0 0}
+.empty{color:var(--mu);padding:18px 0}
+.hl{border-color:var(--ac)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.two>div{display:grid;gap:14px;align-content:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.nav .lbl{display:none}}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:99;display:flex;flex-direction:column;gap:8px}
+.t{background:var(--p2);border:1px solid var(--ln);padding:10px 16px;border-radius:10px;box-shadow:0 8px 30px #0008}
+#modal{position:fixed;inset:0;background:#000b;z-index:50;display:grid;place-items:center;padding:16px}
+#modal.hidden{display:none}#modal>.card{width:min(560px,100%);max-height:90vh;overflow:auto}
+.dd{position:fixed;top:56px;right:14px;z-index:30;width:230px;display:flex;flex-direction:column;gap:2px;padding:12px}
+.dd a{display:flex;gap:9px;align-items:center;padding:8px;border-radius:7px;text-decoration:none}.dd a:hover{background:var(--p2)}.dd hr{border:0;border-top:1px solid var(--ln);width:100%}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin:14px 0;overflow-x:auto}
+.tabs a{padding:9px 14px;text-decoration:none;color:var(--mu);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs a.on{color:var(--tx);border-color:var(--ac)}
+body.siteMode .top,body.siteMode main{display:none}
+</style>
+</head>
+<body>
+<style>
+.hero2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;padding-top:18px}
+.big{font-size:clamp(34px,5.4vw,54px);line-height:1.05;letter-spacing:-1.5px;margin:0 0 14px}
+.grad{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;max-width:560px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:22px}
+.feat{padding:14px;border:1px solid var(--ln);border-radius:12px;background:var(--p)}
+.feat b{display:block;margin:6px 0 3px}.feat span{font-size:12.5px;color:var(--mu)}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 15% -10%,#7c5cff33,transparent 60%),radial-gradient(800px 500px at 110% 110%,#22d3ee26,transparent 60%),var(--bg)}
+.lbox{width:min(420px,100%)}.lhead{text-align:center;margin-bottom:22px}.lhead .mark{width:52px;height:52px;font-size:26px;border-radius:14px;margin:0 auto 14px}
+.lfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:18px;color:var(--mu);font-size:12.5px}.lfoot span{display:inline-flex;gap:6px;align-items:center}
+.auth{position:sticky;top:80px}.or{text-align:center;color:var(--mu);margin:12px 0;font-size:12px}
+.dash{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
+.dash aside,.dash section{display:grid;gap:14px}
+.rname{text-decoration:none;font-size:15px}.rname:hover{color:var(--ac2)}
+.tpls{display:grid;gap:8px}
+.tpl{display:flex;gap:10px;padding:12px;border:1px solid var(--ln);border-radius:10px;cursor:pointer;align-items:flex-start}
+.tpl:has(input:checked){border-color:var(--ac);background:#7c5cff14}
+.opt{display:flex;gap:6px;align-items:center;padding:8px 12px;border:1px solid var(--ln);border-radius:9px;cursor:pointer}
+@media(max-width:860px){.hero2,.dash{grid-template-columns:minmax(0,1fr)}.auth{position:static}}
+</style>
+<style>
+.rhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.crumb{font-size:19px}.crumb a{text-decoration:none;color:var(--mu)}
+.ed{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px;height:calc(100vh - 235px);min-height:500px}
+.ed.ai{grid-template-columns:220px minmax(0,1fr) 330px}
+.files{overflow:auto;padding:8px;display:flex;flex-direction:column}
+.fi{align-items:center;display:flex;justify-content:space-between;gap:6px;padding:7px 9px;border-radius:7px;cursor:pointer;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
+.fi:hover{background:#ffffff08}.fi.on{background:var(--p2);color:#fff}
+.cbox{border-top:1px solid var(--ln);margin-top:auto;padding-top:10px}
+.pane{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.pbar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.work{flex:1;display:flex;min-height:0}
+.code{flex:1;resize:none;border:0;background:#090b0f;padding:14px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;outline:none;tab-size:2;white-space:pre;color:#d6deeb}
+.prev{flex:1;border:0;border-left:1px solid var(--ln);background:#fff}
+.imgv{flex:1;display:grid;place-items:center;background:repeating-conic-gradient(#1a1d25 0 25%,#13161d 0 50%) 0/20px 20px}.imgv img{max-width:90%;max-height:90%}
+.aip{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg{padding:9px 11px;border-radius:10px;background:var(--p2);font-size:13px;white-space:pre-wrap}
+.msg.me{background:#2a2350;align-self:flex-end;max-width:90%}
+.msg pre{background:#090b0f;padding:8px;border-radius:7px;overflow:auto;font-size:11.5px;max-height:220px;white-space:pre}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px}
+.chip{font-size:11.5px;padding:4px 9px;border-radius:99px;border:1px solid var(--ln);cursor:pointer;background:transparent}
+.chip:hover{border-color:var(--ac)}
+@media(max-width:900px){.ed,.ed.ai{grid-template-columns:minmax(0,1fr);height:auto}.files{max-height:230px}.work{flex-direction:column;min-height:420px}.prev{border-left:0;border-top:1px solid var(--ln);min-height:320px}.code{min-height:380px}.aip{min-height:440px}}
+</style>
+<style>
+.bbar{flex-wrap:wrap;margin-bottom:12px}
+.bld{display:grid;grid-template-columns:230px minmax(0,1fr) 280px;gap:12px;height:calc(100vh - 150px);min-height:520px}
+.bcol{overflow:auto}
+.bstage{overflow:auto;background:#1a1d25;padding:16px;border-radius:var(--r)}
+.bpage{margin:0 auto;min-height:100%;box-shadow:0 10px 40px #0007;transition:max-width .2s}
+.blk{position:relative;outline:2px solid transparent;outline-offset:-2px;cursor:pointer}
+.blk:hover{outline-color:#7c5cff66}.blk.sel{outline-color:var(--ac)}
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pal .btn{justify-content:center;font-size:12px;padding:9px 4px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=color]{width:100%;height:38px;padding:3px;background:var(--bg);border:1px solid var(--ln);border-radius:9px}
+@media(max-width:960px){.bld{grid-template-columns:minmax(0,1fr);height:auto}.bstage{min-height:60vh}}
+.pcard{border-radius:var(--r);overflow:hidden;border:1px solid var(--ln);background:var(--p)}
+.pcard.glass{background:linear-gradient(180deg,color-mix(in srgb,var(--pa) 16%,var(--p)),var(--p))}
+.pcard.outline{background:transparent;border:2px solid var(--pa)}
+.banner{height:160px}.prof{margin-top:-54px;padding:0 22px 22px}
+.av.big{border:5px solid var(--bg);box-shadow:0 0 0 2px var(--pa)}
+.status{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--pa) 22%,transparent);font-size:13px}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.pin{padding:14px;border:1px solid var(--ln);border-radius:12px;background:var(--p);text-decoration:none;display:block}
+.pin:hover{border-color:var(--ac)}
+.lcv{width:min(340px,78vw);height:auto;background:repeating-conic-gradient(#1a1d25 0 25%,#13161d 0 50%) 0/24px 24px;border-radius:14px}
+.icons{display:flex;flex-wrap:wrap;gap:5px}.icons .btn{color:var(--tx);width:36px;height:36px;padding:0;justify-content:center;font-size:16px}
+.icons .on,.presets .on{border-color:var(--ac);background:#7c5cff22}
+.presets{display:flex;gap:6px;flex-wrap:wrap}.presets button{width:34px;height:34px;border-radius:9px;border:1px solid var(--ln);cursor:pointer}
+.sitef{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+.made{position:fixed;right:12px;bottom:12px;background:#0b0d12e6;color:#fff;text-decoration:none;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:600;z-index:5}
+.center{min-height:100vh;display:grid;place-items:center;padding:20px}
+</style>
+
+<div id="app"><main><div class="card mute">Loading Relddo…</div></main></div>
+<div id="toast"></div>
+<div id="modal" class="hidden"></div>
+
+<script>
+{
+/* =====================================================================
+   RELDDO — paste your Firebase web config here.
+   Leave apiKey empty to run in Demo mode (data stays in this browser).
+   ===================================================================== */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyD8KahBMey2JOlpB2iZbxKuO2Jdyfeemec",
+  authDomain: "relddo.firebaseapp.com",
+  projectId: "relddo",
+  storageBucket: "relddo.firebasestorage.app",
+  messagingSenderId: "947299943758",
+  appId: "1:947299943758:web:b662197ffa10e63affca1f"
+};
+const FIREBASE_VERSION = '10.12.2';
+const AI_MODEL = 'claude-sonnet-5-5';
+
+/* ---------------- utilities ---------------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=encodeURIComponent;
+const slug=s=>String(s||'').toLowerCase().trim().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const col=c=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#000000';
+const ext=p=>((String(p).match(/\.([a-z0-9]+)$/i)||[])[1]||'').toLowerCase();
+const isImg=p=>/^(png|jpe?g|gif|svg|webp|ico)$/.test(ext(p));
+const isHtml=p=>/^html?$/.test(ext(p));
+const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const safeUrl=u=>{u=String(u||'').trim();return /^(javascript|vbscript|data:text)/i.test(u)?'#':u};
+const httpUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+const num=(v,a,b,d=0)=>{v=+v;return isNaN(v)?d:Math.min(b,Math.max(a,v))};
+const uid8=()=>Math.random().toString(36).slice(2,10);
+const ago=t=>{if(!t)return'';const s=(Date.now()-t)/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';if(s<2592000)return Math.floor(s/86400)+'d ago';return new Date(t).toLocaleDateString()};
+function toast(m,bad){const d=document.createElement('div');d.className='t';if(bad)d.style.borderColor='var(--bad)';d.textContent=m;$('#toast').append(d);setTimeout(()=>d.remove(),3400)}
+function modal(html){const m=$('#modal');m.innerHTML=`<div class="card">${html}</div>`;m.classList.remove('hidden');m.onclick=e=>{if(e.target===m)closeModal()};return m}
+function closeModal(){const m=$('#modal');m.classList.add('hidden');m.innerHTML=''}
+function ask(title,{value='',placeholder='',ok='OK',textarea=false,note=''}={}){return new Promise(res=>{
+  const m=modal(`<h3>${esc(title)}</h3>${note?`<p class="mute small">${note}</p>`:''}${textarea?`<textarea class="in mono" id="askv" rows="10" placeholder="${esc(placeholder)}">${esc(value)}</textarea>`:`<input class="in" id="askv" value="${esc(value)}" placeholder="${esc(placeholder)}">`}<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="askc">Cancel</button><button class="btn pri" id="asko">${esc(ok)}</button></div>`);
+  const i=$('#askv');i.focus();const done=v=>{closeModal();res(v)};
+  $('#askc').onclick=()=>done(null);$('#asko').onclick=()=>done(i.value);
+  if(!textarea)i.onkeydown=e=>{if(e.key==='Enter')done(i.value)};m.onclick=e=>{if(e.target===m)done(null)}})}
+function confirmBox(title,note,ok='Confirm',danger){return new Promise(res=>{
+  modal(`<h3>${esc(title)}</h3><p class="mute">${note||''}</p><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="cfc">Cancel</button><button class="btn ${danger?'bad':'pri'}" id="cfo">${esc(ok)}</button></div>`);
+  $('#cfc').onclick=()=>{closeModal();res(false)};$('#cfo').onclick=()=>{closeModal();res(true)}})}
+const readFile=(f,asData)=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;asData?r.readAsDataURL(f):r.readAsText(f)});
+function resizeImg(dataUrl,size){return new Promise(res=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');const s=Math.min(i.width,i.height);x.drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,size,size);res(c.toDataURL('image/png'))};i.onerror=()=>res('');i.src=dataUrl})}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Copy failed — select and copy manually',true)}}
+function av(u,s=32,cls=''){if(u&&u.avatar)return `<img class="av ${cls}" src="${esc(u.avatar)}" style="width:${s}px;height:${s}px" alt="">`;const n=((u&&(u.displayName||u.username))||'?')[0].toUpperCase();return `<span class="av ${cls}" style="width:${s}px;height:${s}px;background:${col(u&&u.accent||'#7c5cff')};font-size:${Math.round(s*.42)}px">${esc(n)}</span>`}
+const IC={
+home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/>',
+userPlus:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+palette:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.6 0-1-.8-1.4-.8-2.4 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+lock:'<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',
+layout:'<rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+rocket:'<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15 6 12c1-4 5-9 13-9 0 8-5 12-9 13z"/><circle cx="15" cy="9" r="1.5"/>',
+star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+external:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+file:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/>',
+code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/>',
+hash:'<path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/>',
+zap:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+text:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+upload:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+download:'<path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+spark:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="M12 7.5 13.3 10.7 16.5 12l-3.2 1.3L12 16.5l-1.3-3.2L7.5 12l3.2-1.3z"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+check:'<path d="m5 12.5 4.5 4.5L19 7"/>',
+left:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+right:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+phone:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',
+monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+link:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+github:'<path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5 5 0 0 0-1.4-3.6 4.6 4.6 0 0 0-.1-3.6s-1.1-.3-3.6 1.4a12.3 12.3 0 0 0-6.4 0C6.1 1 5 1.3 5 1.3a4.6 4.6 0 0 0-.1 3.6A5 5 0 0 0 3.5 8.5c0 5.1 3 6.3 6 6.6a3 3 0 0 0-.9 2.4V21"/>',
+pin:'<path d="M12 17v5M9 3h6l-1 6 3 4H7l3-4z"/>',
+edit:'<path d="M18.5 3.5a2.1 2.1 0 0 1 3 3L11 17l-4 1 1-4z"/>',
+alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.5"/>',
+logout:'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10"/>',
+sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+clipboard:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/>',
+trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
+};
+const ic=(n,s=16,fill)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+const GOOGLE='<svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.append(s)})}
+
+/* ---------------- Demo backend (localStorage) ---------------- */
+const Local=(()=>{
+  const KEY='relddo_db_v1',SKEY='relddo_session';
+  let db=null;try{db=JSON.parse(lsGet(KEY))}catch(e){}
+  db=db||{accounts:{},users:{},usernames:{},repos:{},requests:{}};
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Browser storage is full — remove some images',true)}};
+  const clone=o=>o==null?null:JSON.parse(JSON.stringify(o));
+  const hash=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return 'h'+h};
+  let user=null;const ls=[];
+  const sid=lsGet(SKEY);if(sid){const a=Object.entries(db.accounts).find(([e,v])=>v.uid===sid);if(a)user={uid:sid,email:a[0]}}
+  const emit=()=>ls.forEach(f=>f(user));
+  const list=(fn)=>Object.entries(db.repos).filter(([id,r])=>fn(r)).map(([id,r])=>({id,...clone(r)}));
+  return{
+    mode:'demo',
+    onAuth(f){ls.push(f);setTimeout(()=>f(user))},
+    async signUp(email,pass){email=email.toLowerCase();if(db.accounts[email])throw new Error('That email is already registered');const uid='u'+uid8();db.accounts[email]={uid,pass:hash(pass)};save();user={uid,email};lsSet(SKEY,uid);emit()},
+    async signIn(email,pass){email=email.toLowerCase();const a=db.accounts[email];if(!a||a.pass!==hash(pass))throw new Error('Wrong email or password');user={uid:a.uid,email};lsSet(SKEY,a.uid);emit()},
+    async signInGoogle(){throw new Error('Google sign-in turns on once you add your Firebase config (see README).')},
+    async signOut(){user=null;lsSet(SKEY,null);emit()},
+    async getUser(uid){return clone(db.users[uid])},
+    async uidForName(n){return db.usernames[n]||null},
+    async claimUsername(uid,name,data){if(db.usernames[name])throw new Error('That username is taken');db.usernames[name]=uid;db.users[uid]=clone(data);save()},
+    async saveUser(uid,d){db.users[uid]={...db.users[uid],...clone(d)};save()},
+    async searchUsers(q){return Object.entries(db.users).filter(([k,u])=>u.username.startsWith(q)).slice(0,20).map(([uid,u])=>({uid,...clone(u)}))},
+    async getRepo(id){return clone(db.repos[id])},
+    async createRepo(id,d){if(db.repos[id])throw new Error('You already have a repo with that name');db.repos[id]=clone(d);save()},
+    async saveRepo(id,d){db.repos[id]={...db.repos[id],...clone(d)};save()},
+    async deleteRepo(id){delete db.repos[id];save()},
+    async reposWhere(f,op,v){return list(r=>op==='has'?(r[f]||[]).includes(v):r[f]===v)},
+    async publicReposOf(uid){return list(r=>r.owner===uid&&r.visibility==='public')},
+    async requestsFor(uid){return Object.entries(db.requests).filter(([i,r])=>r.from===uid||r.to===uid).map(([id,r])=>({id,...r}))},
+    async setRequest(id,d){db.requests[id]={...(db.requests[id]||{}),...d};save()},
+    async deleteRequest(id){delete db.requests[id];save()}
+  }
+})();
+
+/* ---------------- Firebase backend (Auth + Firestore) ---------------- */
+function makeFirebase(){
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const auth=firebase.auth(),fs=firebase.firestore();
+  const data=s=>s.exists?s.data():null;
+  const docs=s=>s.docs.map(d=>({id:d.id,...d.data()}));
+  return{
+    mode:'firebase',
+    onAuth(f){auth.onAuthStateChanged(u=>f(u?{uid:u.uid,email:u.email}:null))},
+    signUp:(e,p)=>auth.createUserWithEmailAndPassword(e,p),
+    signIn:(e,p)=>auth.signInWithEmailAndPassword(e,p),
+    signInGoogle:()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()),
+    signOut:()=>auth.signOut(),
+    async getUser(uid){return data(await fs.doc('users/'+uid).get())},
+    async uidForName(n){const d=data(await fs.doc('usernames/'+n).get());return d&&d.uid},
+    async claimUsername(uid,name,d){await fs.runTransaction(async t=>{const ref=fs.doc('usernames/'+name);if((await t.get(ref)).exists)throw new Error('That username is taken');t.set(ref,{uid});t.set(fs.doc('users/'+uid),d)})},
+    saveUser:(uid,d)=>fs.doc('users/'+uid).set(d,{merge:true}),
+    async searchUsers(q){return docs(await fs.collection('users').orderBy('username').startAt(q).endAt(q+'').limit(20).get()).map(d=>({uid:d.id,...d}))},
+    async getRepo(id){try{return data(await fs.doc('repos/'+id).get())}catch(e){return null}},
+    async createRepo(id,d){const ref=fs.doc('repos/'+id);await fs.runTransaction(async t=>{if((await t.get(ref)).exists)throw new Error('You already have a repo with that name');t.set(ref,d)})},
+    saveRepo:(id,d)=>fs.doc('repos/'+id).update(d),
+    deleteRepo:id=>fs.doc('repos/'+id).delete(),
+    async reposWhere(f,op,v){return docs(await fs.collection('repos').where(f,op==='has'?'array-contains':'==',v).limit(100).get())},
+    async publicReposOf(uid){return docs(await fs.collection('repos').where('owner','==',uid).where('visibility','==','public').get())},
+    async requestsFor(uid){const[a,b]=await Promise.all([fs.collection('requests').where('from','==',uid).get(),fs.collection('requests').where('to','==',uid).get()]);return [...docs(a),...docs(b)]},
+    setRequest:(id,d)=>fs.doc('requests/'+id).set(d,{merge:true}),
+    deleteRequest:id=>fs.doc('requests/'+id).delete()
+  }
+}
+
+/* ---------------- state + router ---------------- */
+const S={db:null,user:null,me:null,reqs:[],friends:[],bufs:{},pv:innerWidth>900,aiOpen:false,aiLog:[],ready:false,onNav:null};
+let RID=0;
+const parts=()=>location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(decodeURIComponent);
+function go(h){if(location.hash===h)render();else location.hash=h}
+window.addEventListener('message',e=>{const d=e.data;if(d&&typeof d.relddoNav==='string'&&S.onNav)S.onNav(d.relddoNav.replace(/^\.?\//,''),e.source)});
+
+async function loadSocial(){
+  if(!S.user)return;
+  try{S.reqs=await S.db.requestsFor(S.user.uid)}catch(e){S.reqs=[]}
+  const ids=[...new Set(S.reqs.filter(r=>r.status==='accepted').map(r=>r.from===S.user.uid?r.to:r.from))];
+  S.friends=(await Promise.all(ids.map(async uid=>{const u=await S.db.getUser(uid);return u&&{uid,...u}}))).filter(Boolean);
+  if(S.me&&JSON.stringify([...(S.me.friends||[])].sort())!==JSON.stringify([...ids].sort())){S.me.friends=ids;try{await S.db.saveUser(S.user.uid,{friends:ids})}catch(e){}}
+}
+
+async function render(){
+  if(!S.ready)return;
+  const rid=++RID,p=parts();closeModal();$('#dd')&&$('#dd').remove();S.onNav=null;
+  const sq=new URLSearchParams(location.search).get('s');
+  if(p[0]==='site')return viewSite(p[1],p[2],p.slice(3).join('/')||'index.html');
+  if(sq&&!p.length){const[o,r]=sq.split('/');return viewSite(o,r,'index.html')}
+  document.body.classList.remove('siteMode');document.title='Relddo';
+  if(!S.user){return viewLogin()}
+  if(!S.me)return viewOnboard();
+  switch(p[0]){
+    case undefined:return viewDash(rid);
+    case 'explore':return viewExplore(rid);
+    case 'new':return viewNew();
+    case 'r':return p[3]==='builder'?viewBuilder(p[1],p[2],rid):viewRepo(p[1],p[2],p[3]||'code',rid);
+    case 'u':return viewProfile(p[1],rid);
+    case 'settings':return viewSettings(rid);
+    case 'friends':return viewFriends(rid);
+    case 'logo':return viewLogo();
+    default:shell('<div class="card">Page not found. <a href="#/">Go home</a></div>')
+  }
+}
+
+function shell(html,active=''){
+  const fr=S.reqs.filter(r=>S.user&&r.to===S.user.uid&&r.status==='pending').length;
+  const L=(h,k,i,t,extra='')=>`<a href="${h}" class="${active===k?'on':''}">${i}<span class="lbl"> ${t}</span>${extra}</a>`;
+  $('#app').innerHTML=`<header class="top"><a class="brand" href="#/"><span class="mark">R</span>Relddo</a>
+  ${S.me?`<nav class="nav row" style="gap:2px">${L('#/','home',ic('home'),'Dashboard')}${L('#/explore','explore',ic('compass'),'Explore')}${L('#/friends','friends',ic('users'),'Friends',fr?`<span class="badge">${fr}</span>`:'')}${L('#/logo','logo',ic('palette'),'Logo Studio')}</nav>`:''}
+  <div class="sp"></div>
+  ${S.db.mode==='demo'?'<span class="tag" title="No Firebase config yet — accounts and data stay in this browser">Demo mode</span>':''}
+  ${S.me?`<a class="btn sm pri" href="#/new">${ic('plus',15)}<span class="lbl"> New</span></a><button class="btn ghost" id="me" style="padding:2px" aria-label="Account menu">${av(S.me,30)}</button>`:''}
+  </header><main>${html}</main>`;
+  const me=$('#me');if(me)me.onclick=e=>{
+    e.stopPropagation();let d=$('#dd');if(d){d.remove();return}
+    d=document.createElement('div');d.id='dd';d.className='card dd';
+    d.innerHTML=`<div class="mute small">Signed in as</div><b>@${esc(S.me.username)}</b><hr><a href="#/u/${enc(S.me.username)}">${ic('user')} View my profile</a><a href="#/settings">${ic('sliders')} Customize profile</a><a href="#/friends">${ic('users')} Friends</a><a href="#/logo">${ic('palette')} Logo Studio</a><hr><a href="#" id="so">${ic('logout')} Sign out</a>`;
+    document.body.append(d);
+    $('#so').onclick=async ev=>{ev.preventDefault();d.remove();S.bufs={};await S.db.signOut();go('#/')};
+    setTimeout(()=>document.addEventListener('click',ev=>{if(!d.contains(ev.target))d.remove()},{once:true}))
+  };
+}
+
+/* ---------------- landing + auth ---------------- */
+function viewLogin(){
+  document.title='Sign in · Relddo';
+  $('#app').innerHTML=`<div class="login"><div class="lbox"><div class="lhead"><div class="mark">R</div><h1 style="font-size:28px;margin:0 0 6px">Welcome to Relddo</h1><p class="mute" style="margin:0">Build, code and host your sites with friends.</p></div>
+  <div class="card" id="auth" style="padding:22px"></div>
+  <div class="lfoot"><span>${ic('box',14)} Repositories</span><span>${ic('layout',14)} Site Builder</span><span>${ic('rocket',14)} Hosting</span><span>${ic('spark',14)} AI assistant</span></div></div></div>`;
+  authForm('login');
+}
+function authForm(mode){
+  const a=$('#auth');
+  a.innerHTML=`<div class="tabs" style="margin-top:0"><a class="${mode==='login'?'on':''}" data-m="login">Log in</a><a class="${mode==='signup'?'on':''}" data-m="signup">Sign up</a></div>
+  <label class="f" for="em">Email</label><input class="in" id="em" type="email" autocomplete="email">
+  <label class="f" for="pw">Password</label><input class="in" id="pw" type="password" autocomplete="${mode==='login'?'current-password':'new-password'}">
+  <button class="btn pri" id="go" style="width:100%;justify-content:center;margin-top:16px">${mode==='login'?'Log in':'Create account'}</button>
+  <div class="or">or</div><button class="btn" id="gg" style="width:100%;justify-content:center">${GOOGLE} Continue with Google</button>
+  ${S.db.mode==='demo'?'<p class="mute small" style="margin-top:12px">Demo mode: accounts and data stay in this browser until you add your Firebase config.</p>':''}
+  <p class="err" id="er"></p>`;
+  $$('[data-m]',a).forEach(t=>t.onclick=()=>authForm(t.dataset.m));
+  const run=async fn=>{$('#er').textContent='';try{await fn()}catch(e){$('#er').textContent=String(e.message||e).replace('Firebase: ','')}};
+  $('#go').onclick=()=>run(()=>{const e=$('#em').value.trim(),p=$('#pw').value;if(!e||p.length<6)throw new Error('Enter an email and a password of 6+ characters');return mode==='login'?S.db.signIn(e,p):S.db.signUp(e,p)});
+  $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+  $('#gg').onclick=()=>run(()=>S.db.signInGoogle());
+}
+function viewOnboard(){
+  shell(`<div class="card" style="max-width:440px;margin:40px auto"><h2>Pick your username</h2><p class="mute">Your handle appears in repo and site links, so it can't be changed later.</p>
+  <label class="f" for="un">Username</label><input class="in" id="un" placeholder="e.g. tabrez" maxlength="24">
+  <label class="f" for="dn">Display name</label><input class="in" id="dn" maxlength="40">
+  <div class="row" style="margin-top:16px"><button class="btn pri" id="ok">Continue</button><button class="btn ghost" id="so">Sign out</button></div><p class="err" id="er"></p></div>`);
+  $('#so').onclick=()=>S.db.signOut();
+  $('#ok').onclick=async()=>{
+    const un=slug($('#un').value);if(un.length<3)return $('#er').textContent='Use 3+ letters, numbers or dashes';
+    const d={username:un,displayName:$('#dn').value.trim()||un,bio:'',status:'',avatar:'',accent:'#7c5cff',banner:['#7c5cff','#22d3ee'],links:{site:'',github:''},pinned:[],friends:[],showFriends:true,cardStyle:'glass',createdAt:Date.now()};
+    try{await S.db.claimUsername(S.user.uid,un,d);S.me=d;await loadSocial();go('#/')}catch(e){$('#er').textContent=e.message}
+  };
+}
+
+/* ---------------- dashboard + explore ---------------- */
+function repoRow(r){return `<div class="row" style="flex-wrap:wrap"><div style="flex:1"><a class="rname" href="#/r/${enc(r.ownerName)}/${enc(r.name)}">${esc(r.ownerName)}/<b>${esc(r.name)}</b></a> <span class="tag">${r.visibility==='private'?ic('lock',12)+' private':'public'}</span>${r.deployed?' <span class="tag live">live</span>':''}<div class="mute small">${esc(r.description||'')}</div></div><span class="mute small">${ic('star',13)} ${(r.stars||[]).length} · ${ago(r.updatedAt)}</span></div>`}
+const byNew=(a,b)=>(b.updatedAt||0)-(a.updatedAt||0);
+async function viewDash(rid){
+  const me=S.me;
+  shell(`<div class="dash"><aside><div class="card"><div class="row">${av(me,48)}<div><b>${esc(me.displayName)}</b><div class="mute small">@${esc(me.username)}</div></div></div>${me.status?`<p class="small">${esc(me.status)}</p>`:''}<div class="row" style="margin-top:12px;flex-wrap:wrap"><a class="btn sm" href="#/settings">Customize</a><a class="btn sm" href="#/u/${enc(me.username)}">View profile</a></div></div>
+  <div class="card"><b>Friends (${S.friends.length})</b><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:10px">${S.friends.slice(0,12).map(f=>`<a href="#/u/${enc(f.username)}" title="@${esc(f.username)}">${av(f,34)}</a>`).join('')||`<a class="small mute row" href="#/friends" style="gap:5px">Find friends ${ic('right',13)}</a>`}</div></div>
+  <div class="card small"><b>Quick tools</b><div class="list"><a class="row" href="#/logo">${ic('palette')} Logo Studio</a><a class="row" href="#/explore">${ic('compass')} Explore public repos</a><a class="row" href="#/new">${ic('box')} New repository</a></div></div></aside>
+  <section id="dm"><div class="card mute">Loading…</div></section></div>`,'home');
+  const uid=S.user.uid;let mine=[],shared=[],inv=[];
+  try{[mine,shared,inv]=await Promise.all([S.db.reposWhere('owner','==',uid),S.db.reposWhere('collaborators','has',uid),S.db.reposWhere('invites','has',uid)])}catch(e){toast(e.message,true)}
+  if(rid!==RID)return;
+  mine.sort(byNew);shared.sort(byNew);
+  const inc=S.reqs.filter(r=>r.to===uid&&r.status==='pending');
+  $('#dm').innerHTML=`${inv.length?`<div class="card hl"><h3 class="row" style="gap:7px">${ic('mail')} Repo invitations</h3><div class="list">${inv.map(r=>`<div class="row" style="flex-wrap:wrap"><span style="flex:1">@${esc(r.ownerName)} invited you to <b>${esc(r.name)}</b></span><button class="btn sm pri" data-acc="${esc(r.id)}">Accept</button><button class="btn sm" data-dec="${esc(r.id)}">Decline</button></div>`).join('')}</div></div>`:''}
+  ${inc.length?`<div class="card hl"><a class="row" href="#/friends">${ic('userPlus')} You have ${inc.length} friend request${inc.length>1?'s':''} ${ic('right',14)}</a></div>`:''}
+  <div class="card"><div class="row"><h3 style="margin:0;flex:1">Your repositories</h3><a class="btn sm pri" href="#/new">${ic('plus',14)} New repo</a></div>
+  <div class="list">${mine.length?mine.map(repoRow).join(''):`<div class="empty">No repos yet. <a href="#/new">Create your first one</a>: start from code, paste your own, or use the Site Builder.</div>`}</div></div>
+  ${shared.length?`<div class="card"><h3>Shared with you</h3><div class="list">${shared.map(repoRow).join('')}</div></div>`:''}`;
+  const answer=async(id,yes)=>{const r=inv.find(x=>x.id===id);const d={invites:(r.invites||[]).filter(x=>x!==uid)};if(yes)d.collaborators=[...new Set([...(r.collaborators||[]),uid])];try{await S.db.saveRepo(id,d);toast(yes?'You joined '+r.name:'Invitation declined');render()}catch(e){toast(e.message,true)}};
+  $$('[data-acc]').forEach(b=>b.onclick=()=>answer(b.dataset.acc,true));
+  $$('[data-dec]').forEach(b=>b.onclick=()=>answer(b.dataset.dec,false));
+}
+async function viewExplore(rid){
+  shell(`<div class="row" style="flex-wrap:wrap"><h2 style="margin:0;flex:1">Explore</h2><input class="in" id="xq" placeholder="Search public repos…" style="max-width:300px"></div><div class="card" style="margin-top:14px"><div class="list" id="xl"><div class="mute">Loading…</div></div></div>`,'explore');
+  let all=[];try{all=await S.db.reposWhere('visibility','==','public')}catch(e){toast(e.message,true)}
+  if(rid!==RID)return;
+  all.sort((a,b)=>(b.stars||[]).length-(a.stars||[]).length||byNew(a,b));
+  const draw=q=>{const l=all.filter(r=>!q||(r.name+' '+r.ownerName+' '+(r.description||'')).toLowerCase().includes(q));$('#xl').innerHTML=l.map(repoRow).join('')||'<div class="empty">No public repos yet.</div>'};
+  draw('');$('#xq').oninput=e=>draw(e.target.value.toLowerCase().trim());
+}
+
+/* ---------------- templates, auto-index, bundler ---------------- */
+const TPL={
+  page:t=>`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${t}</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>${t}</h1>
+    <p>Edit this page in Relddo. <a href="index.html">Back home</a></p>
+  </main>
+</body>
+</html>
+`,
+  index:t=>`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${t}</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>${t}</h1>
+    <p>Your site is ready on Relddo. Edit <code>index.html</code> to get started.</p>
+    <button id="hi">Say hi</button>
+  </main>
+  <script src="script.js"><\/script>
+</body>
+</html>
+`,
+  css:()=>`body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5ff;color:#1a1a2e;line-height:1.6}
+.wrap{max-width:720px;margin:12vh auto;padding:0 24px}
+h1{font-size:44px;margin:0 0 8px;color:#5b3fff}
+a{color:#5b3fff}
+button{background:#7c5cff;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:15px;cursor:pointer}
+`,
+  js:()=>`document.getElementById('hi')?.addEventListener('click', () => {\n  document.querySelector('h1').textContent = 'Hello from Relddo!';\n});\n`,
+  md:t=>`# ${t}\n\nA site built on Relddo.\n`
+};
+function md(s){const out=[];let list=false;for(let l of esc(s).split('\n')){l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/\[(.+?)\]\(((?:https?:\/\/|[\w.\/-]+)[^)\s]*)\)/g,'<a href="$2">$1</a>');const h=l.match(/^(#{1,4})\s+(.*)/),li=l.match(/^\s*[-*]\s+(.*)/);if(li){if(!list){out.push('<ul>');list=true}out.push(`<li>${li[1]}</li>`);continue}if(list){out.push('</ul>');list=false}if(h)out.push(`<h${h[1].length}>${h[2]}</h${h[1].length}>`);else if(l.trim())out.push(`<p>${l}</p>`)}if(list)out.push('</ul>');return out.join('\n')}
+function autoIndex(files,name){
+  const pages=Object.keys(files).filter(p=>isHtml(p)&&p!=='index.html'&&p!=='index.backup.html').sort();
+  let body;
+  if(pages.length)body=`<h1>${esc(name)}</h1>\n<nav>\n<ul>\n${pages.map(p=>`  <li><a href="${esc(p)}">${esc(p.replace(/\.html?$/,'').replace(/[-_]/g,' '))}</a></li>`).join('\n')}\n</ul>\n</nav>`;
+  else if(files['README.md']!=null)body=md(files['README.md']);
+  else body=`<h1>${esc(name)}</h1>\n<p>This site was auto-built by Relddo.</p>`;
+  return `<!DOCTYPE html>
+<!-- Auto-generated by Relddo -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(name)}</title>
+${files['logo.png']?'<link rel="icon" href="logo.png">\n':''}${files['style.css']!=null?'<link rel="stylesheet" href="style.css">\n':'<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:10vh auto;padding:0 24px;line-height:1.6}</style>\n'}</head>
+<body>
+<main class="wrap">
+${files['logo.png']?'<img src="logo.png" alt="Logo" width="72">\n':''}${body}
+</main>
+${files['script.js']!=null?'<script src="script.js"><\/script>\n':''}</body>
+</html>
+`}
+function bundle(files,page='index.html'){
+  let html=files[page];if(html==null||isImg(page))return null;
+  const get=p=>files[String(p).replace(/^\.?\//,'')];
+  html=html.replace(/<link\b[^>]*?href=["']([^"']+\.css)["'][^>]*>/gi,(m,h)=>{const c=get(h);return c!=null?`<style>${c}</style>`:m});
+  html=html.replace(/<script\b([^>]*?)\bsrc=["']([^"']+\.js)["']([^>]*)>\s*<\/script>/gi,(m,a,h,b)=>{const c=get(h);return c!=null?`<script${a}${b}>${c.replace(/<\/script/gi,'<\\/script')}<\/script>`:m});
+  html=html.replace(/(src|href)=["']([^"':#?]+\.(?:png|jpe?g|gif|svg|webp|ico))["']/gi,(m,at,h)=>{const c=get(h);return c&&c.startsWith('data:')?`${at}="${c}"`:m});
+  html=html.replace(/url\(\s*["']?([^"')]+\.(?:png|jpe?g|gif|svg|webp))["']?\s*\)/gi,(m,h)=>{const c=get(h);return c&&c.startsWith('data:')?`url("${c}")`:m});
+  const nav=`<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(/^[^:?#]+\\.html?(#.*)?$/i.test(h)&&h.indexOf('//')<0){e.preventDefault();parent.postMessage({relddoNav:h.split('#')[0]},'*')}});<\/script>`;
+  return /<\/body>/i.test(html)?html.replace(/<\/body>(?![\s\S]*<\/body>)/i,nav+'</body>'):html+nav;
+}
+
+/* ---------------- new repo ---------------- */
+function viewNew(){
+  const T=[['code','code','Starter website','index.html, style.css and script.js, ready to code'],['builder','layout','Site Builder','Design with blocks; Relddo writes index.html'],['paste','clipboard','Insert my code','Paste HTML you already have'],['empty','file','Empty','Just code; index.html is built for you when you deploy']];
+  shell(`<div class="card" style="max-width:640px;margin:0 auto"><h2>Create a repository</h2>
+  <label class="f" for="rn">Repository name</label><div class="row"><span class="mute">${esc(S.me.username)}&nbsp;/</span><input class="in" id="rn" placeholder="my-website"></div>
+  <label class="f" for="rd">Description (optional)</label><input class="in" id="rd">
+  <label class="f">Visibility</label><div class="row" style="flex-wrap:wrap"><label class="opt"><input type="radio" name="vis" value="public" checked> ${ic('globe')} Public</label><label class="opt"><input type="radio" name="vis" value="private"> ${ic('lock')} Private</label></div>
+  <label class="f">Start with</label><div class="tpls">${T.map((t,i)=>`<label class="tpl"><input type="radio" name="tpl" value="${t[0]}" ${i?'':'checked'}><div><b class="row" style="gap:7px">${ic(t[1])} ${t[2]}</b><div class="mute small">${t[3]}</div></div></label>`).join('')}</div>
+  <div id="pastebox" hidden><label class="f" for="pc">Your HTML</label><textarea class="in mono" id="pc" rows="8" placeholder="<!DOCTYPE html>…"></textarea></div>
+  <button class="btn pri" id="mk" style="margin-top:16px">Create repository</button><p class="err" id="er"></p></div>`);
+  $$('[name=tpl]').forEach(r=>r.onchange=()=>$('#pastebox').hidden=$('[name=tpl]:checked').value!=='paste');
+  $('#mk').onclick=async()=>{
+    const name=slug($('#rn').value);if(!name)return $('#er').textContent='Give your repository a name';
+    const tpl=$('[name=tpl]:checked').value,n=esc(name);let files={};
+    if(tpl==='code')files={'index.html':TPL.index(n),'style.css':TPL.css(),'script.js':TPL.js(),'README.md':TPL.md(name)};
+    else if(tpl==='paste'){const c=$('#pc').value.trim();if(!c)return $('#er').textContent='Paste your code first';files={'index.html':c,'README.md':TPL.md(name)}}
+    else files={'README.md':TPL.md(name)};
+    const now=Date.now(),id=`${S.me.username}:${name}`;
+    const repo={name,owner:S.user.uid,ownerName:S.me.username,description:$('#rd').value.trim(),visibility:$('[name=vis]:checked').value,collaborators:[],invites:[],stars:[],files,commits:[{id:uid8(),msg:'Initial commit',by:S.me.username,at:now,paths:Object.keys(files)}],deployed:false,createdAt:now,updatedAt:now};
+    try{await S.db.createRepo(id,repo);toast('Repository created');go(`#/r/${enc(S.me.username)}/${enc(name)}${tpl==='builder'?'/builder':''}`)}catch(e){$('#er').textContent=e.message}
+  };
+}
+
+/* ---------------- repo view ---------------- */
+async function commit(repo,id,files,msg){
+  const ch=[...new Set([...Object.keys(repo.files),...Object.keys(files)])].filter(p=>repo.files[p]!==files[p]);
+  if(!ch.length)return false;
+  const c={id:uid8(),msg:msg||'Update files',by:S.me.username,at:Date.now(),paths:ch.slice(0,25)};
+  const commits=[c,...(repo.commits||[])].slice(0,60);
+  await S.db.saveRepo(id,{files,commits,updatedAt:c.at});
+  repo.files={...files};repo.commits=commits;repo.updatedAt=c.at;return true;
+}
+const changes=(repo,B)=>[...new Set([...Object.keys(repo.files),...Object.keys(B.files)])].filter(p=>repo.files[p]!==B.files[p]);
+const sortFiles=f=>Object.keys(f).sort((a,b)=>(a==='index.html'?-1:b==='index.html'?1:0)||(ext(a)>ext(b)?1:ext(a)<ext(b)?-1:a.localeCompare(b)));
+
+async function viewRepo(owner,name,tab,rid){
+  const id=`${owner}:${name}`;
+  shell('<div class="card mute">Loading repository…</div>');
+  const repo=await S.db.getRepo(id);if(rid!==RID)return;
+  if(!repo)return shell(`<div class="card"><h3>Repository not found</h3><p class="mute">It may be private, or it doesn't exist.</p><a class="btn" href="#/">Back to dashboard</a></div>`);
+  const uid=S.user.uid,isOwner=repo.owner===uid,canEdit=isOwner||(repo.collaborators||[]).includes(uid);
+  if(!S.bufs[id]||S.bufs[id].base!==repo.updatedAt){const old=S.bufs[id];S.bufs[id]={base:repo.updatedAt,files:{...repo.files},cur:old&&repo.files[old.cur]!=null?old.cur:(repo.files['index.html']!=null?'index.html':sortFiles(repo.files)[0]||null)}}
+  const B=S.bufs[id],base=`#/r/${enc(owner)}/${enc(name)}`,starred=(repo.stars||[]).includes(uid);
+  const R={repo,id,B,owner,name,isOwner,canEdit,base};
+  shell(`<div class="rhead"><div style="flex:1"><div class="crumb"><a href="#/u/${enc(owner)}">${esc(owner)}</a> / <b>${esc(name)}</b> <span class="tag">${repo.visibility==='private'?ic('lock',12)+' private':ic('globe',12)+' public'}</span></div><div class="mute">${esc(repo.description||'')}</div></div>
+  <button class="btn sm" id="star">${ic('star',14,starred)} ${(repo.stars||[]).length}</button>
+  ${canEdit?`<a class="btn sm" href="${base}/builder">${ic('layout',14)} Site Builder</a><button class="btn sm" id="deploy">${ic('rocket',14)} ${repo.deployed?'Redeploy':'Deploy'}</button>`:''}
+  ${repo.deployed?`<a class="btn sm pri" href="#/site/${enc(owner)}/${enc(name)}" target="_blank" rel="noopener">Live site ${ic('external',14)}</a>`:''}</div>
+  <div class="tabs">${[['code','Code'],['commits',`Commits (${(repo.commits||[]).length})`],['people','Collaborators'],...(isOwner?[['settings','Settings']]:[])].map(([k,l])=>`<a href="${base}/${k}" class="${tab===k?'on':''}">${l}</a>`).join('')}</div><div id="tab"></div>`);
+  $('#star').onclick=async()=>{const s=new Set(repo.stars||[]);s.has(uid)?s.delete(uid):s.add(uid);try{await S.db.saveRepo(id,{stars:[...s]});repo.stars=[...s];$('#star').innerHTML=`${ic('star',14,s.has(uid))} ${s.size}`}catch(e){toast(e.message,true)}};
+  const dp=$('#deploy');if(dp)dp.onclick=()=>deploy(R);
+  ({code:tabCode,commits:tabCommits,people:tabPeople,settings:tabSettings}[tab]||tabCode)(R);
+}
+async function deploy(R){
+  const{repo,id,owner,name,B}=R;
+  if(changes(repo,B).length&&!await confirmBox('Deploy without your edits?','You have uncommitted changes. Deploy publishes the last commit. Commit first if you want your edits live.','Deploy anyway'))return;
+  try{
+    if(repo.files['index.html']==null){const f={...repo.files,'index.html':autoIndex(repo.files,name)};await commit(repo,id,f,'Auto-built index.html on deploy');B.files['index.html']=f['index.html'];B.base=repo.updatedAt;toast('No index.html, so Relddo built one for you')}
+    await S.db.saveRepo(id,{deployed:true,deployedAt:Date.now()});repo.deployed=true;
+    const u1=`${location.origin}${location.pathname}#/site/${owner}/${name}`,u2=`${location.origin}${location.pathname}?s=${owner}/${name}`;
+    modal(`<h3 class="row">${ic('rocket',20)} Deployed</h3><p class="mute">${repo.visibility==='private'?'This repo is private, so only you and collaborators can open the site.':'Anyone with the link can view your site.'}</p>
+    <label class="f">Site link</label><div class="row"><input class="in mono small" value="${esc(u1)}" readonly><button class="btn sm" id="c1">Copy</button></div>
+    <label class="f">Short link</label><div class="row"><input class="in mono small" value="${esc(u2)}" readonly><button class="btn sm" id="c2">Copy</button></div>
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" id="cl">Close</button><a class="btn pri" href="#/site/${enc(owner)}/${enc(name)}" target="_blank" rel="noopener">Open site ${ic('external',14)}</a></div>`);
+    $('#c1').onclick=()=>copyText(u1);$('#c2').onclick=()=>copyText(u2);$('#cl').onclick=()=>{closeModal();render()};
+  }catch(e){toast(e.message,true)}
+}
+
+function tabCode(R){
+  const{repo,id,B,canEdit}=R;const ch=changes(repo,B);const cur=B.cur;
+  const list=sortFiles(B.files).map(p=>`<div class="fi ${p===cur?'on':''}" data-p="${esc(p)}"><span class="row" style="gap:7px">${ic(isImg(p)?'image':isHtml(p)?'code':ext(p)==='css'?'hash':ext(p)==='js'?'zap':'text',14)} ${esc(p)}</span><span class="dot ${ch.includes(p)?'on':''}"></span></div>`).join('')||'<div class="mute small" style="padding:8px">No files yet.</div>';
+  let editor;
+  if(!cur)editor=`<div class="imgv" style="background:#090b0f"><div class="mute" style="text-align:center;padding:20px">Create a file with the + button. Type a name like <b>about</b> and Relddo adds .html and a starter page.</div></div>`;
+  else if(isImg(cur))editor=`<div class="imgv"><img src="${esc(B.files[cur])}" alt="${esc(cur)}"></div>`;
+  else editor=`<textarea class="code" id="ta" spellcheck="false" ${canEdit?'':'readonly'}>${esc(B.files[cur])}</textarea>`;
+  const chips=['Explain this file','Check for errors','Format code','Add a navbar','Add a hero section','Add a contact form','Add cards','Make it responsive','Add a dark mode toggle','Add my logo'];
+  $('#tab').innerHTML=`<div class="ed ${S.aiOpen?'ai':''}">
+  <div class="card files"><div class="row" style="justify-content:space-between;padding:2px 2px 8px"><b class="small">Files</b>${canEdit?`<span class="row" style="gap:4px"><button class="btn sm" id="nf" title="New file" aria-label="New file">${ic('plus',14)}</button><button class="btn sm" id="up" title="Upload files" aria-label="Upload files">${ic('upload',14)}</button></span>`:''}</div>${list}
+  ${canEdit?`<div class="cbox"><input class="in small" id="cm" placeholder="Commit message"><button class="btn pri sm" id="ci" style="width:100%;margin-top:6px;justify-content:center">Commit ${ch.length} change${ch.length===1?'':'s'}</button></div><input type="file" id="upf" multiple hidden>`:'<p class="mute small" style="padding:8px">Read only: you are not a collaborator.</p>'}</div>
+  <div class="card pane"><div class="pbar"><b class="mono small" style="flex:1">${esc(cur||'')}</b>${canEdit&&cur?`<button class="btn sm" id="rnm">${ic('edit',14)} Rename</button><button class="btn sm bad" id="del">${ic('trash',14)} Delete</button>`:''}<button class="btn sm" id="pv">${ic('eye',14)} ${S.pv?'Hide preview':'Preview'}</button><button class="btn sm ${S.aiOpen?'pri':''}" id="aib">${ic('spark',14)} AI</button></div>
+  <div class="work">${editor}${S.pv?'<iframe class="prev" id="pf" title="Preview" sandbox="allow-scripts allow-forms allow-modals"></iframe>':''}</div></div>
+  ${S.aiOpen?`<div class="card aip"><div class="pbar"><b class="row" style="flex:1;gap:7px">${ic('spark')} Relddo AI</b><select class="in" id="eng" style="width:auto;padding:4px 8px;font-size:12.5px"><option value="builtin">Built-in (offline)</option><option value="claude" ${lsGet('relddo_ai_engine')==='claude'?'selected':''}>Claude (your API key)</option></select><button class="btn sm ghost" id="aix" aria-label="Close">${ic('x',14)}</button></div>
+  <div class="msgs" id="msgs"></div><div class="chips">${chips.map(c=>`<button class="chip">${c}</button>`).join('')}</div>
+  <div class="row" style="padding:10px;border-top:1px solid var(--ln)"><input class="in" id="aiq" placeholder="Ask about ${esc(cur||'this repo')}…"><button class="btn pri sm" id="ais">Send</button></div></div>`:''}</div>`;
+  const redraw=()=>tabCode(R);
+  $$('.fi').forEach(el=>el.onclick=()=>{B.cur=el.dataset.p;S.caret=null;redraw()});
+  const pf=$('#pf');
+  const prev=()=>{if(!pf)return;const pg=cur&&isHtml(cur)?cur:'index.html';pf.srcdoc=bundle(B.files,pg)||'<p style="font-family:sans-serif;padding:20px;color:#666">No index.html yet. Relddo builds one automatically when you deploy.</p>'};
+  prev();S.onNav=(p,src)=>{if(pf&&src===pf.contentWindow){const h=bundle(B.files,p);if(h)pf.srcdoc=h}};
+  const ta=$('#ta');let tm;
+  const upd=()=>{const c=changes(repo,B);const ci=$('#ci');if(ci)ci.textContent=`Commit ${c.length} change${c.length===1?'':'s'}`;$$('.fi').forEach(el=>el.querySelector('.dot').classList.toggle('on',c.includes(el.dataset.p)))};
+  if(ta){
+    ta.oninput=()=>{B.files[cur]=ta.value;upd();clearTimeout(tm);tm=setTimeout(prev,400)};
+    const pos=()=>S.caret=ta.selectionStart;ta.onclick=pos;ta.onkeyup=pos;
+    ta.onkeydown=e=>{if(e.key==='Tab'&&canEdit){e.preventDefault();ta.setRangeText('  ',ta.selectionStart,ta.selectionEnd,'end');ta.oninput()}if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();$('#ci')&&$('#ci').click()}};
+  }
+  $('#pv').onclick=()=>{S.pv=!S.pv;redraw()};
+  $('#aib').onclick=()=>{S.aiOpen=!S.aiOpen;redraw()};
+  if(!canEdit)return S.aiOpen&&bindAI(R,redraw);
+  $('#ci').onclick=async()=>{const c=changes(repo,B);if(!c.length)return toast('Nothing to commit');const msg=$('#cm').value.trim()||`Update ${c.slice(0,3).join(', ')}${c.length>3?'…':''}`;try{await commit(repo,id,{...B.files},msg);B.base=repo.updatedAt;toast('Committed');redraw()}catch(e){toast(e.message,true)}};
+  $('#nf').onclick=async()=>{
+    let n=await ask('New file',{placeholder:'about, contact.html, style.css, app.js…',note:'No extension? Relddo makes it a .html page with a starter template.',ok:'Create'});
+    if(!n)return;n=n.trim().replace(/^\/+/,'').replace(/\.\.+\//g,'').replace(/\s+/g,'-');if(!n)return;
+    if(!ext(n))n+='.html';if(B.files[n]!=null)return toast('That file already exists',true);
+    const title=esc(n.replace(/\.[^.]+$/,'').split('/').pop().replace(/[-_]/g,' ').replace(/^./,c=>c.toUpperCase()));
+    B.files[n]=isHtml(n)?(n==='index.html'?TPL.index(esc(R.name)):TPL.page(title)):ext(n)==='css'?TPL.css():ext(n)==='js'?'// '+n+'\n':ext(n)==='md'?TPL.md(title):'';
+    if(isHtml(n)&&B.files['index.html']==null&&n!=='index.html'){B.files['index.html']=autoIndex(B.files,R.name);toast('index.html was created automatically with a link to '+n)}
+    B.cur=n;redraw();
+  };
+  $('#up').onclick=()=>$('#upf').click();
+  $('#upf').onchange=async e=>{for(const f of e.target.files){const img=/^image\//.test(f.type);if(img&&f.size>500000){toast(f.name+' is over 500 KB, skipped',true);continue}if(!img&&f.size>400000){toast(f.name+' is too large',true);continue}B.files[f.name.replace(/\s+/g,'-')]=await readFile(f,img)}redraw()};
+  const rn=$('#rnm');if(rn)rn.onclick=async()=>{let n=await ask('Rename file',{value:cur,ok:'Rename'});if(!n||n===cur)return;n=n.trim().replace(/^\/+/,'');if(B.files[n]!=null)return toast('A file with that name exists',true);B.files[n]=B.files[cur];delete B.files[cur];B.cur=n;redraw()};
+  const dl=$('#del');if(dl)dl.onclick=async()=>{if(!await confirmBox('Delete '+cur+'?','The file is removed when you commit.','Delete',true))return;delete B.files[cur];B.cur=sortFiles(B.files)[0]||null;redraw()};
+  if(S.aiOpen)bindAI(R,redraw);
+}
+
+function tabCommits(R){
+  const c=R.repo.commits||[];
+  $('#tab').innerHTML=`<div class="card"><div class="list">${c.map(x=>`<div><div class="row" style="flex-wrap:wrap"><b style="flex:1">${esc(x.msg)}</b><span class="mono small mute">${esc(x.id)}</span></div><div class="small mute">@${esc(x.by)} · ${ago(x.at)} · ${esc((x.paths||[]).join(', '))}</div></div>`).join('')||'<div class="empty">No commits yet.</div>'}</div></div>`;
+}
+async function tabPeople(R){
+  const{repo,id,isOwner}=R,uid=S.user.uid;
+  $('#tab').innerHTML='<div class="card mute">Loading…</div>';
+  const get=async u=>({uid:u,...(await S.db.getUser(u)||{username:'unknown'})});
+  const[own,cols,invs]=await Promise.all([get(repo.owner),Promise.all((repo.collaborators||[]).map(get)),Promise.all((repo.invites||[]).map(get))]);
+  const taken=new Set([repo.owner,...(repo.collaborators||[]),...(repo.invites||[])]);
+  const avail=S.friends.filter(f=>!taken.has(f.uid));
+  const P=(u,btn)=>`<div class="row">${av(u,36)}<div style="flex:1"><a href="#/u/${enc(u.username)}"><b>${esc(u.displayName||u.username)}</b></a><div class="small mute">@${esc(u.username)}</div></div>${btn||''}</div>`;
+  $('#tab').innerHTML=`<div class="two"><div><div class="card"><h3>People</h3><div class="list">${P(own,'<span class="tag">owner</span>')}${cols.map(u=>P(u,isOwner?`<button class="btn sm bad" data-rm="${esc(u.uid)}">Remove</button>`:u.uid===uid?`<button class="btn sm bad" data-rm="${esc(u.uid)}">Leave</button>`:'<span class="tag">collaborator</span>')).join('')}</div></div>
+  ${invs.length?`<div class="card"><h3>Pending invites</h3><div class="list">${invs.map(u=>P(u,isOwner?`<button class="btn sm" data-cx="${esc(u.uid)}">Cancel</button>`:'<span class="tag">invited</span>')).join('')}</div></div>`:''}</div>
+  <div>${isOwner?`<div class="card"><h3>Invite a friend</h3><p class="mute small">Collaborators can edit files, commit, use the Site Builder and deploy.</p>${avail.length?`<div class="list">${avail.map(f=>P(f,`<button class="btn sm pri" data-inv="${esc(f.uid)}">Invite</button>`)).join('')}</div>`:`<p class="mute">${S.friends.length?'All your friends are already here.':'Add friends first, then invite them here.'}</p><a class="btn sm" href="#/friends">Find friends</a>`}</div>`:'<div class="card mute">Only the owner can invite people.</div>'}</div></div>`;
+  const save=async(d,msg)=>{try{await S.db.saveRepo(id,d);Object.assign(repo,d);toast(msg);tabPeople(R)}catch(e){toast(e.message,true)}};
+  $$('[data-inv]').forEach(b=>b.onclick=()=>save({invites:[...(repo.invites||[]),b.dataset.inv]},'Invite sent'));
+  $$('[data-cx]').forEach(b=>b.onclick=()=>save({invites:(repo.invites||[]).filter(x=>x!==b.dataset.cx)},'Invite cancelled'));
+  $$('[data-rm]').forEach(b=>b.onclick=async()=>{const me=b.dataset.rm===uid;if(!await confirmBox(me?'Leave this repo?':'Remove collaborator?','','Yes',true))return;await save({collaborators:(repo.collaborators||[]).filter(x=>x!==b.dataset.rm)},me?'You left the repo':'Removed');if(me)go('#/')});
+}
+function tabSettings(R){
+  const{repo,id}=R;
+  $('#tab').innerHTML=`<div class="two"><div class="card"><h3>General</h3><label class="f" for="sd">Description</label><input class="in" id="sd" value="${esc(repo.description||'')}">
+  <label class="f">Visibility</label><div class="row" style="flex-wrap:wrap"><label class="opt"><input type="radio" name="sv" value="public" ${repo.visibility!=='private'?'checked':''}> ${ic('globe')} Public</label><label class="opt"><input type="radio" name="sv" value="private" ${repo.visibility==='private'?'checked':''}> ${ic('lock')} Private</label></div>
+  <label class="opt" style="margin-top:12px"><input type="checkbox" id="sl" ${repo.deployed?'checked':''}> Site is live (deployed)</label>
+  <button class="btn pri" id="ss" style="margin-top:16px">Save settings</button></div>
+  <div class="card" style="border-color:#f8717155"><h3>Danger zone</h3><p class="mute">Deleting removes all files, commits and the live site. This can't be undone.</p><label class="f" for="dc">Type <b>${esc(repo.name)}</b> to confirm</label><input class="in" id="dc"><button class="btn bad" id="dr" style="margin-top:12px">Delete repository</button></div></div>`;
+  $('#ss').onclick=async()=>{const d={description:$('#sd').value.trim(),visibility:$('[name=sv]:checked').value,deployed:$('#sl').checked};try{await S.db.saveRepo(id,d);toast('Saved');render()}catch(e){toast(e.message,true)}};
+  $('#dr').onclick=async()=>{if($('#dc').value!==repo.name)return toast('Type the repo name to confirm',true);try{await S.db.deleteRepo(id);delete S.bufs[id];toast('Repository deleted');go('#/')}catch(e){toast(e.message,true)}};
+}
+
+/* ---------------- AI coding assistant ---------------- */
+const SNIPS=[
+ [/nav|menu/i,'navbar',`<nav class="rd-nav">
+  <a class="rd-brand" href="index.html">MySite</a>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+<style>
+.rd-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:16px 24px;background:#14121f}
+.rd-nav a{color:#fff;text-decoration:none;margin-left:18px}
+.rd-nav .rd-brand{font-weight:800;margin-left:0}
+</style>`],
+ [/hero|banner|landing/i,'hero section',`<section class="rd-hero">
+  <h1>Build something great</h1>
+  <p>A short line about what this site is for.</p>
+  <a href="#start" class="rd-cta">Get started</a>
+</section>
+<style>
+.rd-hero{padding:90px 24px;text-align:center;color:#fff;background:linear-gradient(135deg,#7c5cff,#22d3ee)}
+.rd-hero h1{font-size:clamp(32px,6vw,56px);margin:0 0 10px}
+.rd-cta{display:inline-block;margin-top:18px;background:#fff;color:#5b3fff;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:700}
+</style>`],
+ [/form|contact/i,'contact form',`<form class="rd-form" id="contactForm">
+  <label>Name <input name="name" required></label>
+  <label>Email <input name="email" type="email" required></label>
+  <label>Message <textarea name="message" rows="4" required></textarea></label>
+  <button>Send</button>
+  <p id="formMsg"></p>
+</form>
+<style>
+.rd-form{display:grid;gap:12px;max-width:480px;margin:30px auto;padding:0 20px}
+.rd-form input,.rd-form textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit;margin-top:4px}
+.rd-form button{background:#7c5cff;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:600}
+</style>
+<script>
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('formMsg').textContent = 'Thanks! Connect this form to a service like Formspree to receive messages.';
+});
+<\/script>`],
+ [/card|grid|feature/i,'card grid',`<section class="rd-cards">
+  <div><h3>Fast</h3><p>Loads in a blink.</p></div>
+  <div><h3>Simple</h3><p>Easy to edit.</p></div>
+  <div><h3>Yours</h3><p>Hosted on Relddo.</p></div>
+</section>
+<style>
+.rd-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:980px;margin:30px auto;padding:0 20px}
+.rd-cards div{border:1px solid #e3e0f5;border-radius:14px;padding:20px;background:#fff;box-shadow:0 4px 14px #0000000d}
+.rd-cards h3{margin:0 0 6px;color:#5b3fff}
+</style>`],
+ [/footer/i,'footer',`<footer class="rd-foot">© ${new Date().getFullYear()} MySite · Made with Relddo</footer>
+<style>.rd-foot{padding:28px;text-align:center;color:#777;font-size:14px;border-top:1px solid #eee}</style>`],
+ [/dark|theme|toggle/i,'dark-mode toggle',`<button id="themeBtn" class="rd-theme">Dark mode</button>
+<style>
+body.dark{background:#111318;color:#e8e8ee}
+.rd-theme{position:fixed;top:14px;right:14px;padding:8px 12px;border-radius:99px;border:1px solid #8885;background:transparent;color:inherit;cursor:pointer}
+</style>
+<script>
+const themeBtn = document.getElementById('themeBtn');
+if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+themeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+});
+<\/script>`],
+ [/gallery|photos|images/i,'image gallery',`<section class="rd-gal">
+  <img src="logo.png" alt="Photo 1">
+  <img src="logo.png" alt="Photo 2">
+  <img src="logo.png" alt="Photo 3">
+</section>
+<style>
+.rd-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;max-width:980px;margin:30px auto;padding:0 20px}
+.rd-gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+</style>`],
+ [/table/i,'table',`<table class="rd-table">
+  <thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead>
+  <tbody>
+    <tr><td>Widget</td><td>2</td><td>$10</td></tr>
+    <tr><td>Gadget</td><td>1</td><td>$25</td></tr>
+  </tbody>
+</table>
+<style>
+.rd-table{border-collapse:collapse;width:100%;max-width:640px;margin:20px auto}
+.rd-table th,.rd-table td{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+</style>`],
+ [/responsive|mobile|phone/i,'set of responsive rules',`<style>
+img,video{max-width:100%;height:auto}
+.wrap,main{max-width:980px;margin:0 auto;padding:0 20px}
+@media (max-width:640px){
+  h1{font-size:30px}
+  nav{flex-direction:column;align-items:flex-start}
+  .cols,.grid{grid-template-columns:1fr!important}
+}
+</style>`],
+ [/logo/i,'logo header',`<header class="rd-logo-head">
+  <img src="logo.png" alt="Logo" width="48" height="48">
+  <strong>MySite</strong>
+</header>
+<style>.rd-logo-head{display:flex;align-items:center;gap:12px;padding:16px 24px}.rd-logo-head img{border-radius:10px}</style>`],
+ [/button|btn/i,'button',`<a href="#" class="rd-btn">Click me</a>
+<style>.rd-btn{display:inline-block;background:#7c5cff;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600;transition:transform .15s}.rd-btn:hover{transform:translateY(-2px)}</style>`]
+];
+const VOID=new Set('area base br col embed hr img input link meta source track wbr'.split(' '));
+const OPTIONAL=new Set('p li html head body tr td th option tbody thead dt dd'.split(' '));
+function checkCode(p,c){
+  const e=ext(p),iss=[];let fixed=c;
+  if(e==='html'||e==='htm'){
+    if(!/<!doctype html>/i.test(c)){iss.push('Missing <!DOCTYPE html> at the top.');fixed='<!DOCTYPE html>\n'+fixed}
+    if(!/name=["']viewport/i.test(c)){iss.push('No viewport meta tag, so the page won\'t scale on phones.');if(/<head[^>]*>/i.test(fixed))fixed=fixed.replace(/<head([^>]*)>/i,'<head$1>\n  <meta name="viewport" content="width=device-width, initial-scale=1">')}
+    if(!/<title>/i.test(c))iss.push('No <title> tag (browser tabs will show the file name).');
+    const noalt=(c.match(/<img\b(?![^>]*\balt=)[^>]*>/gi)||[]).length;if(noalt){iss.push(`${noalt} image(s) without alt text.`);fixed=fixed.replace(/<img\b(?![^>]*\balt=)/gi,'<img alt=""')}
+    const src=c.replace(/<!--[\s\S]*?-->/g,'').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,'');const st=[],re=/<(\/?)([a-zA-Z][\w-]*)[^>]*?(\/?)>/g;let m;
+    while((m=re.exec(src))){const t=m[2].toLowerCase();if(VOID.has(t)||m[3])continue;if(m[1]){const i=st.lastIndexOf(t);if(i<0){iss.push(`Stray closing </${t}> with no opening tag.`);continue}st.slice(i+1).filter(x=>!OPTIONAL.has(x)).forEach(x=>iss.push(`<${x}> is never closed before </${t}>.`));st.length=i}else st.push(t)}
+    st.filter(x=>!OPTIONAL.has(x)).forEach(x=>iss.push(`<${x}> is never closed.`));
+  }else if(e==='js'){try{new Function(c)}catch(err){iss.push('Syntax error: '+err.message)}}
+  else if(e==='css'){const o=(c.match(/{/g)||[]).length,cl=(c.match(/}/g)||[]).length;if(o!==cl)iss.push(`Unbalanced braces: ${o} "{" vs ${cl} "}".`)}
+  return iss.length?{text:'I found:\n• '+iss.join('\n• ')+(fixed!==c?'\n\nHere is the file with the quick fixes applied:':''),code:fixed!==c?fixed:'',replace:true}:{text:'No problems found by the quick check.'};
+}
+function fmtHTML(c){
+  const keep=[];c=c.replace(/<(script|style|pre|textarea)\b[^>]*>[\s\S]*?<\/\1>/gi,m=>{keep.push(m);return `\u0001${keep.length-1}\u0001`});
+  let d=0;const out=c.replace(/>\s*</g,'>\n<').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+    if(/^<\/[a-z]/i.test(l))d=Math.max(0,d-1);const o='  '.repeat(d)+l;
+    const tg=(l.match(/^<([a-z][\w-]*)/i)||[])[1];
+    if(tg&&!VOID.has(tg.toLowerCase())&&!/\/>$/.test(l)&&!new RegExp('</'+tg+'>\\s*$','i').test(l))d++;return o}).join('\n');
+  return out.replace(/\u0001(\d+)\u0001/g,(m,i)=>keep[i]);
+}
+function explain(p,c){
+  const e=ext(p),n=c.split('\n').length;
+  if(isHtml(p)){const t=(c.match(/<title>([^<]*)/i)||[])[1];const hs=[...c.matchAll(/<h([1-3])[^>]*>([^<]{0,50})/gi)].map(m=>`h${m[1]} "${m[2].trim()}"`);const sc=[...c.matchAll(/<script[^>]*src=["']([^"']+)/gi)].map(m=>m[1]),cs=[...c.matchAll(/<link[^>]*href=["']([^"']+\.css)/gi)].map(m=>m[1]);
+    return `${p} is an HTML page (${n} lines)${t?` titled "${t.trim()}"`:''}.\n• Headings: ${hs.join(', ')||'none'}\n• ${(c.match(/<a\b/gi)||[]).length} link(s), ${(c.match(/<img\b/gi)||[]).length} image(s)\n• Stylesheets: ${cs.join(', ')||(/<style/i.test(c)?'inline <style>':'none')}\n• Scripts: ${sc.join(', ')||(/<script/i.test(c)?'inline':'none')}${/<form/i.test(c)?'\n• Contains a form':''}`}
+  if(e==='css'){const sel=(c.match(/[^{}]+(?=\{)/g)||[]).map(s=>s.trim()).filter(s=>s&&!s.startsWith('@'));return `${p} is a stylesheet with ${sel.length} rule(s).\n• Styles: ${sel.slice(0,12).join(', ')}${sel.length>12?'…':''}${/@media/.test(c)?'\n• Has responsive @media rules':''}`}
+  if(e==='js'){const fns=[...c.matchAll(/function\s+([\w$]+)|(?:const|let|var)\s+([\w$]+)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[\w$]+)\s*=>/g)].map(m=>m[1]||m[2]);const ev=[...new Set([...c.matchAll(/addEventListener\(\s*['"](\w+)/g)].map(m=>m[1]))];return `${p} is JavaScript (${n} lines).\n• Functions: ${fns.join(', ')||'none'}\n• Listens for: ${ev.join(', ')||'no events'}${/fetch\(/.test(c)?'\n• Makes network requests with fetch()':''}${/localStorage/.test(c)?'\n• Saves data with localStorage':''}`}
+  return `${p} has ${n} lines.`;
+}
+function aiBuiltin(q,p,c){
+  if(/explain|what does|summar|describe/i.test(q))return{text:explain(p,c)};
+  if(/fix|error|check|lint|bug|wrong|broken/i.test(q))return checkCode(p,c);
+  if(/format|indent|beautif|tidy|clean/i.test(q))return isHtml(p)?{text:'Here is the file re-indented:',code:fmtHTML(c),replace:true}:{text:'Formatting works on HTML files for now.'};
+  if(/new page|add page|create page|another page/i.test(q))return{text:'Click + in the file list and type a name like "about". Relddo adds .html and a starter page, and builds index.html for you if it doesn\'t exist yet.'};
+  for(const[re,label,code]of SNIPS)if(re.test(q))return{text:`Here's a ${label}. "Insert" places it at your cursor (or just before </body>).${/logo|gallery/i.test(label)?' It uses logo.png, which you can make in Logo Studio.':''}`,code};
+  return{text:'I\'m the built-in assistant and I work offline. Try: "explain this file", "check for errors", "format code", or "add a navbar / hero / contact form / cards / footer / gallery / table / dark mode / button". For open-ended requests, switch the engine to Claude and add your API key.'};
+}
+async function aiClaude(q,p,c){
+  let key=lsGet('relddo_ai_key');
+  if(!key){key=await ask('Claude API key',{placeholder:'sk-ant-…',note:'Stored only in this browser\'s storage and sent only to api.anthropic.com. Use a key with a spend limit.',ok:'Save key'});if(!key)throw new Error('No API key set');lsSet('relddo_ai_key',key.trim())}
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':lsGet('relddo_ai_key'),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:AI_MODEL,max_tokens:2500,system:'You are the coding assistant inside Relddo, a web app where people build static websites (HTML, CSS, JS) in repositories. Be brief. When you give code, give it in exactly one fenced code block that can be pasted into the current file.',messages:[{role:'user',content:`Current file: ${p}\n\`\`\`\n${String(c).slice(0,14000)}\n\`\`\`\n\n${q}`}]})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){if(r.status===401)lsSet('relddo_ai_key',null);throw new Error((j.error&&j.error.message)||'API error '+r.status)}
+  const t=(j.content||[]).map(b=>b.text||'').join('');const m=t.match(/```[\w-]*\n([\s\S]*?)```/);
+  return{text:t.replace(/```[\s\S]*?```/g,'').trim()||'Here you go:',code:m?m[1]:'',replace:/whole|entire|rewrite|full file/i.test(q)};
+}
+function bindAI(R,redraw){
+  const{B,canEdit}=R,box=$('#msgs');
+  const draw=()=>{box.innerHTML=(S.aiLog.length?S.aiLog:[{text:'Hi! I can explain, check and format the open file, or write snippets for it. Pick a chip or ask below.'}]).map((m,i)=>m.me?`<div class="msg me">${esc(m.text)}</div>`:`<div class="msg">${esc(m.text)}${m.code?`<pre>${esc(m.code)}</pre><div class="row" style="flex-wrap:wrap;gap:6px">${canEdit?`<button class="btn sm pri" data-ins="${i}">Insert</button><button class="btn sm" data-rep="${i}">Replace file</button>`:''}<button class="btn sm" data-cp="${i}">Copy</button></div>`:''}</div>`).join('');box.scrollTop=box.scrollHeight;
+    $$('[data-cp]',box).forEach(b=>b.onclick=()=>copyText(S.aiLog[b.dataset.cp].code));
+    $$('[data-ins]',box).forEach(b=>b.onclick=()=>apply(+b.dataset.ins,false));
+    $$('[data-rep]',box).forEach(b=>b.onclick=()=>apply(+b.dataset.rep,true));};
+  const apply=(i,rep)=>{const m=S.aiLog[i];if(!B.cur||isImg(B.cur))return toast('Open a text file first',true);let c=B.files[B.cur]||'';if(rep)c=m.code;else{let pos=S.caret;if(pos==null||pos>c.length){const j=c.search(/<\/body>/i);pos=j>=0?j:c.length}c=c.slice(0,pos)+m.code+'\n'+c.slice(pos)}B.files[B.cur]=c;toast(rep?'File replaced (commit to save)':'Inserted (commit to save)');redraw()};
+  const send=async q=>{q=q.trim();if(!q)return;S.aiLog.push({me:1,text:q});S.aiLog.push({text:'…'});draw();
+    const p=B.cur||'index.html',c=B.cur&&!isImg(B.cur)?B.files[B.cur]:'';
+    let res;try{res=$('#eng').value==='claude'?await aiClaude(q,p,c):aiBuiltin(q,p,c)}catch(e){res={text:'Error: '+e.message}}
+    S.aiLog[S.aiLog.length-1]=res;S.aiLog=S.aiLog.slice(-30);draw()};
+  draw();
+  $('#ais').onclick=()=>{send($('#aiq').value);$('#aiq').value=''};
+  $('#aiq').onkeydown=e=>{if(e.key==='Enter')$('#ais').click()};
+  $$('.chip').forEach(c=>c.onclick=()=>send(c.textContent));
+  $('#eng').onchange=e=>lsSet('relddo_ai_engine',e.target.value);
+  $('#aix').onclick=()=>{S.aiOpen=false;redraw()};
+}
+
+/* ---------------- Site Builder ---------------- */
+const FONTS={sans:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',serif:'Georgia,"Times New Roman",serif',mono:'ui-monospace,Menlo,Consolas,monospace',rounded:'"Trebuchet MS","Arial Rounded MT Bold",sans-serif',condensed:'Impact,"Arial Narrow",sans-serif'};
+const BLOCKS={
+  nav:{l:'Navbar',d:{brand:'My Site',links:'Home|#\nAbout|#about\nContact|#contact',logo:true}},
+  hero:{l:'Hero',d:{title:'Welcome to my site',subtitle:'Built with Relddo',btn:'Get started',link:'#',c1:'#7c5cff',c2:'#22d3ee'}},
+  heading:{l:'Heading',d:{text:'Section title',size:'h2',align:'left'}},
+  text:{l:'Text',d:{text:'Write something here.',align:'left'}},
+  image:{l:'Image',d:{src:'',alt:'',width:100,radius:12}},
+  button:{l:'Button',d:{text:'Click me',link:'#',align:'center',style:'solid'}},
+  columns:{l:'2 Columns',d:{left:'Left column text',right:'Right column text'}},
+  cards:{l:'Cards',d:{items:'Fast|Loads in a blink\nSimple|Easy to edit\nYours|Hosted on Relddo'}},
+  divider:{l:'Divider',d:{}},
+  spacer:{l:'Spacer',d:{h:40}},
+  embed:{l:'Insert code',d:{code:'<div style="padding:24px;text-align:center;border:2px dashed #ccc;border-radius:12px">Paste your own HTML, CSS or JS here</div>',h:200}},
+  footer:{l:'Footer',d:{text:'© '+new Date().getFullYear()+' My Site'}}
+};
+const FT={c1:'color',c2:'color',size:['h1','h2','h3'],align:['left','center','right'],style:['solid','outline'],width:'num',radius:'num',h:'num',logo:'bool',src:'img',text:'area',links:'area',items:'area',code:'code',left:'area',right:'area',subtitle:'area'};
+const FL={c1:'Gradient start',c2:'Gradient end',btn:'Button text',link:'Button link',links:'Links (Label|url, one per line)',items:'Cards (Title|text, one per line)',src:'Image',h:'Height (px)',width:'Width (%)',radius:'Corner radius',logo:'Show logo.png from this repo',code:'Your code'};
+function siteCSS(t){return `.rd{font-family:${FONTS[t.font]||FONTS.sans};background:${col(t.bg)};color:${col(t.text)};min-height:100vh;line-height:1.6}
+.rd *{box-sizing:border-box}.rd h1,.rd h2,.rd h3{line-height:1.15;letter-spacing:-.02em}
+.rd .w{max-width:${num(t.maxw,600,1400,980)}px;margin:0 auto;padding:0 22px}.rd .sec{padding:18px 0}
+.rd a.b{display:inline-block;background:${col(t.accent)};color:#fff;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:600}
+.rd a.b.o{background:transparent;color:${col(t.accent)};border:2px solid ${col(t.accent)}}
+.rd nav{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;max-width:${num(t.maxw,600,1400,980)}px;margin:0 auto;gap:12px;flex-wrap:wrap}
+.rd nav .l a{margin-left:18px;color:inherit;text-decoration:none;opacity:.85}.rd nav .l a:hover{color:${col(t.accent)}}
+.rd .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.rd .brand img{width:36px;height:36px;border-radius:9px}
+.rd .hero{padding:90px 22px;text-align:center;color:#fff}.rd .hero h1{font-size:clamp(32px,6vw,56px);margin:0 0 12px}.rd .hero p{font-size:19px;opacity:.92;margin:0 0 26px}
+.rd .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.rd .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.rd .cards>div{border:1px solid rgba(127,127,127,.25);border-radius:14px;padding:20px}.rd .cards h3{margin:0 0 6px;color:${col(t.accent)}}
+.rd hr{border:0;border-top:1px solid rgba(127,127,127,.3);margin:24px 0}
+.rd footer{padding:30px 22px;text-align:center;opacity:.7;font-size:14px}
+@media(max-width:640px){.rd .cols{grid-template-columns:1fr}.rd nav .l a{margin:0 14px 0 0}}`}
+function blockHTML(b,files,live){
+  const al=['left','center','right'].includes(b.align)?b.align:'left',nl=s=>esc(s).replace(/\n/g,'<br>'),href=u=>esc(safeUrl(u||'#'));
+  switch(b.t){
+    case 'nav':{const lk=lines(b.links).map(l=>{const[a,h]=l.split('|');return `<a href="${href(h)}">${esc(a)}</a>`}).join('');const lg=b.logo&&files['logo.png']?`<img src="${live?esc(files['logo.png']):'logo.png'}" alt="">`:'';return `<nav><div class="brand">${lg}${esc(b.brand)}</div><div class="l">${lk}</div></nav>`}
+    case 'hero':return `<section class="hero" style="background:linear-gradient(135deg,${col(b.c1)},${col(b.c2)})"><h1>${esc(b.title)}</h1><p>${nl(b.subtitle)}</p>${b.btn?`<a class="b" style="background:#fff;color:${col(b.c1)}" href="${href(b.link)}">${esc(b.btn)}</a>`:''}</section>`;
+    case 'heading':{const tg=['h1','h2','h3'].includes(b.size)?b.size:'h2';return `<div class="w sec" style="text-align:${al}"><${tg} style="margin:0">${esc(b.text)}</${tg}></div>`}
+    case 'text':return `<div class="w sec" style="text-align:${al}"><p style="margin:0">${nl(b.text)}</p></div>`;
+    case 'image':return b.src?`<div class="w sec" style="text-align:center"><img src="${esc(safeUrl(b.src))}" alt="${esc(b.alt)}" style="width:${num(b.width,10,100,100)}%;border-radius:${num(b.radius,0,200)}px;display:inline-block"></div>`:`<div class="w sec"><div style="height:200px;border:2px dashed rgba(127,127,127,.4);border-radius:12px;display:grid;place-items:center;opacity:.6">Image: upload one or paste a URL</div></div>`;
+    case 'button':return `<div class="w sec" style="text-align:${al}"><a class="b${b.style==='outline'?' o':''}" href="${href(b.link)}">${esc(b.text)}</a></div>`;
+    case 'columns':return `<div class="w sec cols"><div>${nl(b.left)}</div><div>${nl(b.right)}</div></div>`;
+    case 'cards':return `<div class="w sec"><div class="cards">${lines(b.items).map(l=>{const[a,d]=l.split('|');return `<div><h3>${esc(a)}</h3><p style="margin:0;opacity:.8">${esc(d||'')}</p></div>`}).join('')}</div></div>`;
+    case 'divider':return '<div class="w"><hr></div>';
+    case 'spacer':return `<div style="height:${num(b.h,0,400,40)}px"></div>`;
+    case 'embed':return live?`<div class="w sec"><div style="font:12px system-ui;opacity:.55;padding:2px 0 6px">&lt;/&gt; Custom code (runs on the live site)</div><iframe sandbox="allow-scripts" style="width:100%;height:${num(b.h,50,2000,200)}px;border:0;background:#fff;border-radius:8px;pointer-events:none" srcdoc="${esc(b.code)}"></iframe></div>`:`<div class="w sec">${b.code}</div>`;
+    case 'footer':return `<footer>${nl(b.text)}</footer>`;
+  }return '';
+}
+function siteDoc(site,files){return `<!DOCTYPE html>
+<!-- relddo-builder -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(site.title)}</title>
+${files['logo.png']?'<link rel="icon" href="logo.png">\n':''}<style>body{margin:0}
+${siteCSS(site.theme)}</style>
+</head>
+<body>
+<div class="rd">
+${site.blocks.map(b=>blockHTML(b,files,false)).join('\n')}
+</div>
+</body>
+</html>
+`}
+const newBlock=t=>({t,...JSON.parse(JSON.stringify(BLOCKS[t].d))});
+async function viewBuilder(owner,name,rid){
+  const id=`${owner}:${name}`;shell('<div class="card mute">Opening Site Builder…</div>');
+  const repo=await S.db.getRepo(id);if(rid!==RID)return;
+  if(!repo)return shell('<div class="card">Repository not found.</div>');
+  if(repo.owner!==S.user.uid&&!(repo.collaborators||[]).includes(S.user.uid))return shell('<div class="card">Only the owner and collaborators can use the Site Builder here.</div>');
+  let site=null;try{site=JSON.parse(repo.files['relddo.site.json']||'null')}catch(e){}
+  if(!site){site={title:name,theme:{font:'sans',bg:'#ffffff',text:'#1a1a2e',accent:'#7c5cff',maxw:980},blocks:['nav','hero','heading','text','cards','footer'].map(newBlock)};site.blocks[0].brand=name;site.blocks[1].title=name;site.blocks[5].text='© '+new Date().getFullYear()+' '+name}
+  const st={sel:null,dev:'desk'};const base=`#/r/${enc(owner)}/${enc(name)}`;
+  shell(`<div class="row bbar"><a class="btn sm" href="${base}">${ic('left',14)} ${esc(name)}</a><b class="row" style="flex:1;gap:7px">${ic('layout')} Site Builder</b><button class="btn sm" id="dv">${ic('phone',14)} Phone view</button><button class="btn sm" id="imp">${ic('code',14)} Import index.html as code</button><button class="btn sm" id="sd">Save draft</button><button class="btn sm pri" id="pub">${ic('rocket',14)} Publish to index.html</button></div>
+  <div class="bld"><div class="card bcol" id="bl"></div><div class="bstage"><div id="bs"></div></div><div class="card bcol" id="bp"></div></div>`);
+  const L=()=>{const t=site.theme;$('#bl').innerHTML=`<b class="small">Add a block</b><div class="pal" style="margin-top:8px">${Object.entries(BLOCKS).map(([k,v])=>`<button class="btn" data-add="${k}">${esc(v.l)}</button>`).join('')}</div>
+    <hr style="border:0;border-top:1px solid var(--ln);margin:16px 0"><b class="small">Page & theme</b>
+    <label class="f">Page title</label><input class="in" data-th="title" value="${esc(site.title)}">
+    <label class="f">Font</label><select class="in" data-th="font">${Object.keys(FONTS).map(f=>`<option ${t.font===f?'selected':''}>${f}</option>`).join('')}</select>
+    <div class="frow"><div><label class="f">Background</label><input type="color" data-th="bg" value="${col(t.bg)}"></div><div><label class="f">Text</label><input type="color" data-th="text" value="${col(t.text)}"></div></div>
+    <label class="f">Accent</label><input type="color" data-th="accent" value="${col(t.accent)}">
+    <label class="f">Content width (px)</label><input class="in" type="number" data-th="maxw" value="${t.maxw}">
+    <p class="small mute" style="margin-top:14px">${repo.files['logo.png']?'Using logo.png from this repo in the navbar.':'No logo yet. <a href="#/logo">Make one in Logo Studio</a> and insert it into this repo.'}</p>`;
+    $$('[data-add]').forEach(b=>b.onclick=()=>{const i=st.sel==null?site.blocks.length:st.sel+1;site.blocks.splice(i,0,newBlock(b.dataset.add));st.sel=i;C();P()});
+    $$('[data-th]').forEach(i=>i.oninput=()=>{const k=i.dataset.th;if(k==='title')site.title=i.value;else site.theme[k]=k==='maxw'?+i.value:i.value;C()})};
+  const C=()=>{$('#bs').innerHTML=`<style>${siteCSS(site.theme)}</style><div class="rd bpage" style="max-width:${st.dev==='phone'?'390px':'100%'}">${site.blocks.map((b,i)=>`<div class="blk ${i===st.sel?'sel':''}" data-i="${i}">${blockHTML(b,repo.files,true)}</div>`).join('')||'<div style="padding:80px 20px;text-align:center;opacity:.6">Add blocks from the left panel.</div>'}</div>`;
+    $$('#bs .blk').forEach(el=>el.onclick=e=>{e.preventDefault();st.sel=+el.dataset.i;$$('#bs .blk').forEach(x=>x.classList.toggle('sel',x===el));P()})};
+  const P=()=>{const bp=$('#bp');if(st.sel==null||!site.blocks[st.sel]){bp.innerHTML='<p class="mute">Select a block on the page to edit it.</p><p class="small mute">Tip: “&lt;/&gt; Insert code” drops your own HTML, CSS or JS anywhere on the page.</p>';return}
+    const b=site.blocks[st.sel];
+    bp.innerHTML=`<div class="row"><b style="flex:1">${esc(BLOCKS[b.t].l)}</b><button class="btn sm" data-mv="-1" title="Move up" aria-label="Move up">${ic('up',14)}</button><button class="btn sm" data-mv="1" title="Move down" aria-label="Move down">${ic('down',14)}</button><button class="btn sm" id="dup" title="Duplicate" aria-label="Duplicate">${ic('copy',14)}</button><button class="btn sm bad" id="rm" title="Delete" aria-label="Delete">${ic('trash',14)}</button></div>
+    ${Object.keys(BLOCKS[b.t].d).map(k=>{const ft=FT[k]||'text',lab=FL[k]||k[0].toUpperCase()+k.slice(1),v=b[k];
+      if(Array.isArray(ft))return `<label class="f">${lab}</label><select class="in" data-k="${k}">${ft.map(o=>`<option ${v===o?'selected':''}>${o}</option>`).join('')}</select>`;
+      if(ft==='color')return `<label class="f">${lab}</label><input type="color" data-k="${k}" value="${col(v)}">`;
+      if(ft==='num')return `<label class="f">${lab}</label><input class="in" type="number" data-k="${k}" value="${esc(v)}">`;
+      if(ft==='bool')return `<label class="opt" style="margin-top:12px"><input type="checkbox" data-k="${k}" ${v?'checked':''}> ${lab}</label>`;
+      if(ft==='img')return `<label class="f">${lab}</label><input class="in" data-k="${k}" value="${esc(String(v).startsWith('data:')?'':v)}" placeholder="https://… or upload"><div class="row" style="margin-top:6px"><button class="btn sm" id="iu">Upload image</button>${repo.files['logo.png']?'<button class="btn sm" id="il">Use logo.png</button>':''}</div><input type="file" id="iuf" accept="image/*" hidden>`;
+      if(ft==='code')return `<label class="f">${lab}</label><textarea class="in mono small" rows="12" data-k="${k}" spellcheck="false">${esc(v)}</textarea>`;
+      if(ft==='area')return `<label class="f">${lab}</label><textarea class="in" rows="4" data-k="${k}">${esc(v)}</textarea>`;
+      return `<label class="f">${lab}</label><input class="in" data-k="${k}" value="${esc(v)}">`}).join('')}`;
+    $$('[data-k]',bp).forEach(i=>i.oninput=i.onchange=()=>{const k=i.dataset.k;b[k]=i.type==='checkbox'?i.checked:i.type==='number'?+i.value:i.value;C()});
+    $$('[data-mv]',bp).forEach(x=>x.onclick=()=>{const j=st.sel+ +x.dataset.mv;if(j<0||j>=site.blocks.length)return;[site.blocks[st.sel],site.blocks[j]]=[site.blocks[j],site.blocks[st.sel]];st.sel=j;C()});
+    $('#dup').onclick=()=>{site.blocks.splice(st.sel+1,0,JSON.parse(JSON.stringify(b)));st.sel++;C();P()};
+    $('#rm').onclick=()=>{site.blocks.splice(st.sel,1);st.sel=null;C();P()};
+    const iu=$('#iu');if(iu){iu.onclick=()=>$('#iuf').click();$('#iuf').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>400000)return toast('Use an image under 400 KB',true);b.src=await readFile(f,true);C();toast('Image added')}}
+    const il=$('#il');if(il)il.onclick=()=>{b.src=repo.files['logo.png'];C()}};
+  L();C();P();
+  $('#dv').onclick=()=>{st.dev=st.dev==='phone'?'desk':'phone';$('#dv').innerHTML=st.dev==='phone'?ic('monitor',14)+' Desktop view':ic('phone',14)+' Phone view';C()};
+  $('#imp').onclick=()=>{const h=repo.files['index.html'];if(h==null)return toast('This repo has no index.html yet',true);if(h.includes('<!-- relddo-builder -->'))return toast('index.html already comes from the Builder',true);const styles=(h.match(/<style[\s\S]*?<\/style>/gi)||[]).join('\n');const body=(h.match(/<body[^>]*>([\s\S]*)<\/body>/i)||[,h])[1];site.blocks.push({t:'embed',code:(styles+'\n'+body).trim(),h:400});st.sel=site.blocks.length-1;C();P();toast('Imported as a code block')};
+  const saveFiles=async(files,msg)=>{try{const ok=await commit(repo,id,files,msg);delete S.bufs[id];return ok}catch(e){toast(e.message,true);return null}};
+  $('#sd').onclick=async()=>{const r=await saveFiles({...repo.files,'relddo.site.json':JSON.stringify(site,null,1)},'Site Builder: save draft');if(r!==null)toast(r?'Draft saved':'No changes')};
+  $('#pub').onclick=async()=>{
+    const files={...repo.files},cur=files['index.html'];
+    if(cur!=null&&!cur.includes('<!-- relddo-builder -->')){if(!await confirmBox('Replace index.html?','Your current index.html was written by hand. Publishing replaces it and keeps a copy as index.backup.html.','Publish'))return;files['index.backup.html']=cur}
+    files['index.html']=siteDoc(site,files);files['relddo.site.json']=JSON.stringify(site,null,1);
+    const r=await saveFiles(files,'Site Builder: publish');if(r===null)return;
+    try{await S.db.saveRepo(id,{deployed:true,deployedAt:Date.now()})}catch(e){}
+    modal(`<h3 class="row">${ic('check',20)} Published</h3><p class="mute">index.html was written to <b>${esc(name)}</b> and the site is live.</p><div class="row" style="justify-content:flex-end;margin-top:14px"><a class="btn" href="${base}">Open the code</a><a class="btn pri" href="#/site/${enc(owner)}/${enc(name)}" target="_blank" rel="noopener">View live site ${ic('external',14)}</a></div>`);
+  };
+}
+
+/* ---------------- hosted site viewer ---------------- */
+async function viewSite(owner,name,page){
+  document.body.classList.add('siteMode');
+  const repo=owner&&name?await S.db.getRepo(`${owner}:${name}`):null;
+  const html=repo&&repo.deployed?(bundle(repo.files,page)||bundle(repo.files,'index.html')):null;
+  if(!html){$('#app').innerHTML=`<div class="center"><div class="card" style="max-width:420px;text-align:center"><div class="mark" style="margin:0 auto 12px;width:44px;height:44px;font-size:22px">R</div><h3>Site not found</h3><p class="mute">This Relddo site doesn't exist, is private, or hasn't been deployed yet.</p><a class="btn" href="${esc(location.pathname)}#/">Go to Relddo</a></div></div>`;return}
+  $('#app').innerHTML=`<iframe id="site" class="sitef" title="${esc(name)}" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-popups-to-escape-sandbox"></iframe><a class="made" href="${esc(location.pathname)}#/" target="_blank" rel="noopener">Made with Relddo</a>`;
+  const f=$('#site');f.srcdoc=html;
+  const t=(html.match(/<title>([^<]*)/i)||[])[1];document.title=t?t.trim():name;
+  S.onNav=(p,src)=>{if(src===f.contentWindow)location.hash=`#/site/${enc(owner)}/${enc(name)}/${p.split('/').map(enc).join('/')}`};
+}
+
+/* ---------------- profiles ---------------- */
+function pinCard(r){return `<a class="pin" href="#/r/${enc(r.ownerName)}/${enc(r.name)}"><b class="row" style="gap:7px">${ic('box',15)} ${esc(r.name)}${r.deployed?' <span class="tag live">live</span>':''}</b><div class="small mute" style="margin-top:4px">${esc(r.description||'No description')}</div><div class="small mute" style="margin-top:8px">${ic('star',13)} ${(r.stars||[]).length}</div></a>`}
+function profileHTML(u,repos,actions=''){
+  const b=u.banner||['#7c5cff','#22d3ee'],ln=u.links||{};
+  const pins=(u.pinned||[]).map(n=>repos.find(r=>r.name===n)).filter(Boolean);
+  const links=[[httpUrl(ln.site),ic('link',14)+' Website'],[httpUrl(ln.github),ic('github',14)+' GitHub']].filter(x=>x[0]).map(x=>`<a href="${esc(x[0])}" target="_blank" rel="noopener">${x[1]}</a>`).join('');
+  return `<div class="pcard ${['glass','solid','outline'].includes(u.cardStyle)?u.cardStyle:'glass'}" style="--pa:${col(u.accent)}"><div class="banner" style="background:linear-gradient(120deg,${col(b[0])},${col(b[1])})"></div>
+  <div class="prof"><div class="row" style="align-items:flex-end;flex-wrap:wrap">${av(u,104,'big')}<span class="sp"></span>${actions}</div>
+  <h2 style="margin:10px 0 0">${esc(u.displayName||u.username)}</h2><div class="mute">@${esc(u.username)}</div>
+  ${u.status?`<div class="status">${esc(u.status)}</div>`:''}${u.bio?`<p>${esc(u.bio).replace(/\n/g,'<br>')}</p>`:''}
+  ${links?`<div class="row small" style="flex-wrap:wrap;gap:14px">${links}</div>`:''}
+  <div class="row small" style="gap:18px;margin-top:12px"><span><b>${repos.length}</b> public repos</span><span><b>${(u.friends||[]).length}</b> friends</span></div></div></div>
+  ${pins.length?`<h3 class="row" style="margin-top:22px;gap:7px">${ic('pin')} Pinned</h3><div class="pins">${pins.map(pinCard).join('')}</div>`:''}`;
+}
+async function viewProfile(name,rid){
+  shell('<div class="card mute">Loading profile…</div>');
+  const uid=await S.db.uidForName(name),u=uid&&await S.db.getUser(uid);if(rid!==RID)return;
+  if(!u)return shell('<div class="card">User not found.</div>');
+  let repos=[];try{repos=await S.db.publicReposOf(uid)}catch(e){}repos.sort(byNew);
+  let act='';
+  if(S.me){const me=S.user.uid;
+    if(uid===me)act=`<a class="btn sm" href="#/settings">${ic('edit',14)} Customize profile</a>`;
+    else if(S.friends.some(f=>f.uid===uid))act=`<span class="tag">${ic('check',12)} Friends</span>`;
+    else if(S.reqs.some(r=>r.from===me&&r.to===uid&&r.status==='pending'))act='<span class="tag">Request sent</span>';
+    else if(S.reqs.some(r=>r.from===uid&&r.to===me&&r.status==='pending'))act=`<button class="btn sm pri" data-fr="${esc(uid)}">Accept friend request</button>`;
+    else act=`<button class="btn sm pri" data-fr="${esc(uid)}">${ic('userPlus',14)} Add friend</button>`}
+  let fr=[];if(u.showFriends!==false)fr=(await Promise.all((u.friends||[]).slice(0,16).map(async f=>{const x=await S.db.getUser(f);return x}))).filter(Boolean);
+  if(rid!==RID)return;
+  shell(`<div style="max-width:900px;margin:0 auto">${profileHTML(u,repos,act)}
+  <h3 style="margin-top:22px">Repositories</h3><div class="card"><div class="list">${repos.map(repoRow).join('')||'<div class="empty">No public repositories yet.</div>'}</div></div>
+  ${fr.length?`<h3 style="margin-top:22px">Friends</h3><div class="row" style="flex-wrap:wrap;gap:8px">${fr.map(f=>`<a href="#/u/${enc(f.username)}" title="@${esc(f.username)}">${av(f,40)}</a>`).join('')}</div>`:''}</div>`);
+  $$('[data-fr]').forEach(b=>b.onclick=()=>befriend(b.dataset.fr));
+}
+async function befriend(uid){
+  const me=S.user.uid,inc=S.reqs.find(r=>r.from===uid&&r.to===me&&r.status==='pending');
+  try{if(inc)await S.db.setRequest(inc.id,{status:'accepted'});else await S.db.setRequest(`${me}_${uid}`,{from:me,to:uid,status:'pending',at:Date.now()});await loadSocial();toast(inc?'You are now friends':'Friend request sent');render()}catch(e){toast(e.message,true)}
+}
+async function viewSettings(rid){
+  const me=S.me;let repos=[];try{repos=await S.db.publicReposOf(S.user.uid)}catch(e){}if(rid!==RID)return;
+  const d=JSON.parse(JSON.stringify({displayName:me.displayName||'',status:me.status||'',bio:me.bio||'',avatar:me.avatar||'',accent:me.accent||'#7c5cff',banner:me.banner||['#7c5cff','#22d3ee'],links:me.links||{site:'',github:''},pinned:me.pinned||[],showFriends:me.showFriends!==false,cardStyle:me.cardStyle||'glass'}));
+  shell(`<div class="two"><div><div class="card"><h2>Customize profile</h2><p class="mute small">The preview shows exactly how members see your profile.</p>
+  <label class="f">Profile picture</label><div class="row" style="flex-wrap:wrap"><span id="avp">${av({...me,...d},56)}</span><button class="btn sm" id="avu">${ic('upload',14)} Upload</button><a class="btn sm" href="#/logo">Make one in Logo Studio</a><button class="btn sm" id="avr">Remove</button><input type="file" id="avf" accept="image/*" hidden></div>
+  <label class="f">Display name</label><input class="in" data-f="displayName" value="${esc(d.displayName)}" maxlength="40">
+  <label class="f">Status</label><input class="in" data-f="status" value="${esc(d.status)}" maxlength="60" placeholder="Shipping my first site">
+  <label class="f">Bio</label><textarea class="in" data-f="bio" rows="3" maxlength="300">${esc(d.bio)}</textarea>
+  <div class="frow"><div><label class="f">Banner start</label><input type="color" data-b="0" value="${col(d.banner[0])}"></div><div><label class="f">Banner end</label><input type="color" data-b="1" value="${col(d.banner[1])}"></div></div>
+  <div class="frow"><div><label class="f">Accent</label><input type="color" data-f="accent" value="${col(d.accent)}"></div><div><label class="f">Card style</label><select class="in" data-f="cardStyle">${['glass','solid','outline'].map(s=>`<option ${d.cardStyle===s?'selected':''}>${s}</option>`).join('')}</select></div></div>
+  <label class="f">Website</label><input class="in" data-l="site" value="${esc(d.links.site||'')}" placeholder="https://…">
+  <label class="f">GitHub</label><input class="in" data-l="github" value="${esc(d.links.github||'')}" placeholder="https://github.com/…">
+  <label class="f">Pinned repos (up to 4)</label><div class="row" style="flex-wrap:wrap;gap:6px">${repos.map(r=>`<label class="opt small"><input type="checkbox" data-pin="${esc(r.name)}" ${d.pinned.includes(r.name)?'checked':''}> ${esc(r.name)}</label>`).join('')||'<span class="mute small">Public repos you can pin show here.</span>'}</div>
+  <label class="opt" style="margin-top:12px"><input type="checkbox" id="sf" ${d.showFriends?'checked':''}> Show my friends list to members</label>
+  <button class="btn pri" id="save" style="margin-top:16px">Save profile</button></div></div>
+  <div style="position:sticky;top:76px"><b class="small mute row" style="gap:6px;margin-bottom:8px">${ic('eye',14)} Preview: how members see you</b><div id="pvw"></div></div></div>`,'');
+  const pv=()=>{$('#pvw').innerHTML=profileHTML({...me,...d},repos,`<span class="btn sm pri">${ic('userPlus',14)} Add friend</span>`);$('#avp').innerHTML=av({...me,...d},56)};pv();
+  $$('[data-f]').forEach(i=>i.oninput=()=>{d[i.dataset.f]=i.value;pv()});
+  $$('[data-b]').forEach(i=>i.oninput=()=>{d.banner[+i.dataset.b]=i.value;pv()});
+  $$('[data-l]').forEach(i=>i.oninput=()=>{d.links[i.dataset.l]=i.value.trim();pv()});
+  $$('[data-pin]').forEach(c=>c.onchange=()=>{const n=c.dataset.pin;if(c.checked){if(d.pinned.length>=4){c.checked=false;return toast('You can pin up to 4 repos',true)}d.pinned.push(n)}else d.pinned=d.pinned.filter(x=>x!==n);pv()});
+  $('#sf').onchange=e=>{d.showFriends=e.target.checked};
+  $('#avu').onclick=()=>$('#avf').click();
+  $('#avf').onchange=async e=>{const f=e.target.files[0];if(!f)return;d.avatar=await resizeImg(await readFile(f,true),160);pv()};
+  $('#avr').onclick=()=>{d.avatar='';pv()};
+  $('#save').onclick=async()=>{try{await S.db.saveUser(S.user.uid,d);Object.assign(S.me,d);toast('Profile saved');shell($('main').innerHTML);viewSettings(RID)}catch(e){toast(e.message,true)}};
+}
+
+/* ---------------- friends ---------------- */
+async function viewFriends(rid){
+  await loadSocial();if(rid!==RID)return;const me=S.user.uid;
+  const inc=S.reqs.filter(r=>r.to===me&&r.status==='pending'),out=S.reqs.filter(r=>r.from===me&&r.status==='pending');
+  const users=Object.fromEntries(await Promise.all([...inc.map(r=>r.from),...out.map(r=>r.to)].map(async u=>[u,await S.db.getUser(u)||{username:'unknown'}])));
+  if(rid!==RID)return;
+  const P=(u,uid,btn)=>`<div class="row">${av(u,38)}<div style="flex:1"><a href="#/u/${enc(u.username)}"><b>${esc(u.displayName||u.username)}</b></a><div class="small mute">@${esc(u.username)}</div></div>${btn}</div>`;
+  shell(`<div class="two"><div><div class="card"><h3>Find people</h3><input class="in" id="fq" placeholder="Search by username…"><div class="list" id="fr" style="margin-top:8px"></div></div></div>
+  <div>${inc.length?`<div class="card hl"><h3>Requests for you</h3><div class="list">${inc.map(r=>P(users[r.from],r.from,`<button class="btn sm pri" data-ok="${esc(r.id)}">Accept</button><button class="btn sm" data-no="${esc(r.id)}">Decline</button>`)).join('')}</div></div>`:''}
+  ${out.length?`<div class="card"><h3>Sent</h3><div class="list">${out.map(r=>P(users[r.to],r.to,`<button class="btn sm" data-no="${esc(r.id)}">Cancel</button>`)).join('')}</div></div>`:''}
+  <div class="card"><h3>Friends (${S.friends.length})</h3><div class="list">${S.friends.map(f=>P(f,f.uid,`<button class="btn sm bad" data-un="${esc(f.uid)}">Unfriend</button>`)).join('')||'<div class="empty">No friends yet. Search for someone by username. Friends can be invited to collaborate on your repos.</div>'}</div></div></div></div>`,'friends');
+  const act=async(fn,msg)=>{try{await fn();await loadSocial();toast(msg);render()}catch(e){toast(e.message,true)}};
+  $$('[data-ok]').forEach(b=>b.onclick=()=>act(()=>S.db.setRequest(b.dataset.ok,{status:'accepted'}),'You are now friends'));
+  $$('[data-no]').forEach(b=>b.onclick=()=>act(()=>S.db.deleteRequest(b.dataset.no),'Removed'));
+  $$('[data-un]').forEach(b=>b.onclick=async()=>{if(!await confirmBox('Unfriend?','They will lose nothing in your repos until you remove them as a collaborator.','Unfriend',true))return;const r=S.reqs.find(x=>x.status==='accepted'&&(x.from===b.dataset.un||x.to===b.dataset.un));if(r)act(()=>S.db.deleteRequest(r.id),'Unfriended')});
+  let tm;$('#fq').oninput=e=>{clearTimeout(tm);const q=slug(e.target.value);tm=setTimeout(async()=>{if(!q){$('#fr').innerHTML='';return}const res=(await S.db.searchUsers(q)).filter(u=>u.uid!==me);
+    $('#fr').innerHTML=res.map(u=>{const f=S.friends.some(x=>x.uid===u.uid),sent=out.some(r=>r.to===u.uid),got=inc.some(r=>r.from===u.uid);return P(u,u.uid,f?`<span class="tag">${ic('check',12)} Friends</span>`:sent?'<span class="tag">Sent</span>':`<button class="btn sm pri" data-add="${esc(u.uid)}">${got?'Accept':ic('userPlus',14)+' Add'}</button>`)}).join('')||'<div class="empty">No one found.</div>';
+    $$('[data-add]').forEach(b=>b.onclick=()=>befriend(b.dataset.add))},250)};
+}
+
+/* ---------------- Logo Studio ---------------- */
+const ICONS=['','★','✦','◆','●','▲','■','♪','✚','➤','∞','☾','❖','⌘','♛','✱'];
+const PRESETS=[['#7c5cff','#22d3ee','#ffffff'],['#ff5f6d','#ffc371','#ffffff'],['#11998e','#38ef7d','#ffffff'],['#0f172a','#334155','#facc15'],['#fdfcfb','#e2d1c3','#3b2f2f'],['#ee0979','#ff6a00','#ffffff'],['#000000','#000000','#ffffff'],['#2193b0','#6dd5ed','#0b1f3a']];
+function drawLogo(cv,o){
+  const x=cv.getContext('2d'),W=cv.width,s=W/512;x.clearRect(0,0,W,W);x.save();
+  const m=16*s,w=W-2*m,sh=o.shape;x.beginPath();
+  if(sh==='circle')x.arc(W/2,W/2,w/2,0,Math.PI*2);
+  else if(sh==='square')x.rect(m,m,w,w);
+  else if(sh==='squircle'||sh==='rounded'){const r=(sh==='squircle'?.28:.12)*w;x.moveTo(m+r,m);x.arcTo(m+w,m,m+w,m+w,r);x.arcTo(m+w,m+w,m,m+w,r);x.arcTo(m,m+w,m,m,r);x.arcTo(m,m,m+w,m,r);x.closePath()}
+  else if(sh==='hexagon'){for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/2;x.lineTo(W/2+w/2*Math.cos(a),W/2+w/2*Math.sin(a))}x.closePath()}
+  else if(sh==='shield'){x.moveTo(W/2,m);x.lineTo(W-m,m+w*.15);x.lineTo(W-m,m+w*.5);x.quadraticCurveTo(W-m,m+w*.85,W/2,W-m);x.quadraticCurveTo(m,m+w*.85,m,m+w*.5);x.lineTo(m,m+w*.15);x.closePath()}
+  else if(sh==='diamond'){x.moveTo(W/2,m);x.lineTo(W-m,W/2);x.lineTo(W/2,W-m);x.lineTo(m,W/2);x.closePath()}
+  if(sh!=='none'){let f=o.bg1;if(o.grad){f=x.createLinearGradient(0,0,W,W);f.addColorStop(0,o.bg1);f.addColorStop(1,o.bg2)}x.fillStyle=f;x.fill();if(+o.border>0){x.lineWidth=o.border*s;x.strokeStyle=o.bcol;x.stroke()}}
+  x.fillStyle=o.fg;x.textAlign='center';x.textBaseline='middle';
+  const fam=FONTS[o.font]||FONTS.sans,sc=+o.size||1,t=o.text.trim();
+  const fit=(str,max,mw)=>{let fs=max;x.font=`${o.weight} ${fs}px ${fam}`;while(x.measureText(str).width>mw&&fs>10){fs-=4;x.font=`${o.weight} ${fs}px ${fam}`}};
+  if(o.icon&&t){x.font=`${150*s*sc}px ${FONTS.sans}`;x.fillText(o.icon,W/2,W*.37);fit(t,140*s*sc,W*.7);x.fillText(t,W/2,W*.68)}
+  else if(o.icon){x.font=`${260*s*sc}px ${FONTS.sans}`;x.fillText(o.icon,W/2,W/2+8*s)}
+  else if(t){fit(t,(t.length<=2?250:170)*s*sc,W*.72);x.fillText(t,W/2,W/2+10*s)}
+  x.restore();
+}
+function logoData(size){const c=document.createElement('canvas');c.width=c.height=size;drawLogo(c,S.logo);return c.toDataURL('image/png')}
+function viewLogo(){
+  const o=S.logo=S.logo||{text:((S.me.displayName||S.me.username).match(/\b\w/g)||['R']).join('').slice(0,2).toUpperCase(),font:'sans',weight:'800',shape:'squircle',bg1:'#7c5cff',bg2:'#22d3ee',grad:true,fg:'#ffffff',icon:'',border:0,bcol:'#ffffff',size:1};
+  shell(`<div class="two"><div class="card" style="display:grid;place-items:center;gap:16px"><canvas id="lc" width="512" height="512" class="lcv" aria-label="Logo preview"></canvas>
+  <div class="row" style="flex-wrap:wrap;justify-content:center"><a class="btn" id="dl" download="logo.png">${ic('download',15)} Download PNG</a><button class="btn" id="asav">${ic('user',15)} Use as profile picture</button><button class="btn pri" id="ins">${ic('box',15)} Insert into a repo…</button></div>
+  <p class="mute small" style="text-align:center;max-width:380px">“Insert into a repo” saves <b>logo.png</b> and adds it as the favicon in index.html. The Site Builder navbar picks it up automatically.</p></div>
+  <div class="card"><h2 class="row" style="gap:8px">${ic('palette',22)} Logo Studio</h2>
+  <label class="f">Text</label><input class="in" data-o="text" value="${esc(o.text)}" maxlength="14">
+  <label class="f">Symbol</label><div class="icons">${ICONS.map(i=>`<button class="btn ${o.icon===i?'on':''}" data-ic="${esc(i)}" title="${i?'Symbol':'No symbol'}">${i||ic('x',14)}</button>`).join('')}</div>
+  <div class="frow"><div><label class="f">Shape</label><select class="in" data-o="shape">${['squircle','circle','rounded','square','hexagon','shield','diamond','none'].map(s=>`<option ${o.shape===s?'selected':''}>${s}</option>`).join('')}</select></div>
+  <div><label class="f">Font</label><select class="in" data-o="font">${Object.keys(FONTS).map(f=>`<option ${o.font===f?'selected':''}>${f}</option>`).join('')}</select></div></div>
+  <label class="f">Color presets</label><div class="presets">${PRESETS.map((p,i)=>`<button data-ps="${i}" style="background:linear-gradient(135deg,${p[0]},${p[1]})" aria-label="Preset ${i+1}"></button>`).join('')}</div>
+  <div class="frow"><div><label class="f">Color 1</label><input type="color" data-o="bg1" value="${o.bg1}"></div><div><label class="f">Color 2</label><input type="color" data-o="bg2" value="${o.bg2}"></div></div>
+  <div class="frow"><div><label class="f">Text color</label><input type="color" data-o="fg" value="${o.fg}"></div><div><label class="f">Border color</label><input type="color" data-o="bcol" value="${o.bcol}"></div></div>
+  <div class="frow"><div><label class="f">Border width</label><input type="range" min="0" max="30" data-o="border" value="${o.border}" style="width:100%"></div><div><label class="f">Size</label><input type="range" min="0.5" max="1.4" step="0.05" data-o="size" value="${o.size}" style="width:100%"></div></div>
+  <div class="row" style="flex-wrap:wrap;margin-top:12px"><label class="opt"><input type="checkbox" data-o="grad" ${o.grad?'checked':''}> Gradient</label><label class="opt"><input type="checkbox" id="bold" ${o.weight==='800'?'checked':''}> Bold</label></div></div></div>`,'logo');
+  const cv=$('#lc');const draw=()=>{drawLogo(cv,o);$('#dl').href=cv.toDataURL('image/png')};draw();
+  $$('[data-o]').forEach(i=>i.oninput=i.onchange=()=>{o[i.dataset.o]=i.type==='checkbox'?i.checked:i.value;draw()});
+  $('#bold').onchange=e=>{o.weight=e.target.checked?'800':'400';draw()};
+  $$('[data-ic]').forEach(b=>b.onclick=()=>{o.icon=b.dataset.ic;$$('[data-ic]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+  $$('[data-ps]').forEach(b=>b.onclick=()=>{const p=PRESETS[b.dataset.ps];[o.bg1,o.bg2,o.fg]=p;o.grad=p[0]!==p[1];viewLogo()});
+  $('#asav').onclick=async()=>{const a=logoData(160);try{await S.db.saveUser(S.user.uid,{avatar:a});S.me.avatar=a;toast('Profile picture updated');viewLogo()}catch(e){toast(e.message,true)}};
+  $('#ins').onclick=async()=>{
+    const uid=S.user.uid;let rs=[];try{const[a,b]=await Promise.all([S.db.reposWhere('owner','==',uid),S.db.reposWhere('collaborators','has',uid)]);rs=[...a,...b].sort(byNew)}catch(e){}
+    if(!rs.length)return toast('Create a repository first',true);
+    modal(`<h3>Insert logo into a repo</h3><label class="f">Repository</label><select class="in" id="lr">${rs.map(r=>`<option value="${esc(r.id)}">${esc(r.ownerName)}/${esc(r.name)}</option>`).join('')}</select>
+    <label class="opt" style="margin-top:12px"><input type="checkbox" id="lfav" checked> Also set it as the favicon in index.html</label>
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" id="lx">Cancel</button><button class="btn pri" id="lo">Insert logo.png</button></div>`);
+    $('#lx').onclick=closeModal;
+    $('#lo').onclick=async()=>{const id=$('#lr').value,r=rs.find(x=>x.id===id),files={...r.files,'logo.png':logoData(256)};
+      if($('#lfav').checked&&files['index.html']!=null&&!/rel=["'](shortcut )?icon/i.test(files['index.html']))files['index.html']=files['index.html'].replace(/<\/head>/i,'  <link rel="icon" href="logo.png">\n</head>');
+      try{await commit(r,id,files,'Add logo from Logo Studio');delete S.bufs[id];closeModal();toast('logo.png added to '+r.name);go(`#/r/${enc(r.ownerName)}/${enc(r.name)}`)}catch(e){toast(e.message,true)}};
+  };
+}
+
+/* ---------------- boot ---------------- */
+async function boot(){
+  if(FIREBASE_CONFIG.apiKey){
+    try{const b=`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;await loadScript(b+'firebase-app-compat.js');await Promise.all(['auth','firestore'].map(n=>loadScript(b+`firebase-${n}-compat.js`)));S.db=makeFirebase()}
+    catch(e){console.error(e);S.db=Local;setTimeout(()=>toast('Could not reach Firebase, so Relddo is running in demo mode',true),600)}
+  }else S.db=Local;
+  window.addEventListener('hashchange',render);
+  S.db.onAuth(async u=>{S.user=u;S.me=null;S.reqs=[];S.friends=[];
+    if(u){try{S.me=await S.db.getUser(u.uid)}catch(e){}if(S.me)await loadSocial()}
+    S.ready=true;render()});
+}
+boot();
+}
+</script>
+</body>
+</html>
