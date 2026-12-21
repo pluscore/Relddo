@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Relddo",
+  "short_name": "Relddo",
+  "description": "Build, code and host websites with friends.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "categories": ["developer", "productivity", "design"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "New repository", "url": "./#/new", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Templates", "url": "./#/templates", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Offline menu", "url": "./#/offline", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
