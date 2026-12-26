@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d12">
+<title>Site not found · Relddo</title>
+<link rel="icon" href="favicon-64.png">
+<style>
+:root{--bg:#0b0d12;--p:#12151d;--ln:#252b38;--tx:#e8ebf2;--mu:#8a93a8;--ac:#7c5cff;--ac2:#22d3ee;color-scheme:dark;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(900px 500px at 50% -10%,rgba(124,92,255,.18),transparent 70%),var(--bg);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom));line-height:1.5}
+.card{width:100%;max-width:460px;background:var(--p);border:1px solid var(--ln);border-radius:18px;padding:32px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.logo{width:64px;height:64px;border-radius:16px;display:block;margin:0 auto 18px}
+.mark{width:64px;height:64px;border-radius:16px;margin:0 auto 18px;display:grid;place-items:center;font:800 30px system-ui;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.code{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--ac2);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+h1{font-size:24px;margin:0 0 8px}
+p{color:var(--mu);margin:0 0 6px;font-size:15px}
+.addr{font:13px ui-monospace,Menlo,monospace;color:var(--tx);background:#0b0d12;border:1px solid var(--ln);border-radius:10px;padding:9px 12px;margin:14px 0 4px;overflow-wrap:anywhere}
+ul{text-align:left;color:var(--mu);font-size:14px;margin:14px 0 20px;padding-left:20px}
+li{margin:4px 0}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 18px;border-radius:11px;border:1px solid var(--ln);background:#181c26;color:var(--tx);font:600 14.5px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:#3a4256}
+.pri{background:linear-gradient(135deg,var(--ac),#5b8cff);border-color:transparent;color:#fff}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+footer{margin-top:18px;color:var(--mu);font-size:12.5px}
+footer a{color:inherit}
+@media (max-width:420px){.card{padding:26px 18px}.row .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" id="logo" src="icon-192.png" alt="Relddo">
+  <div class="code">ERROR 404</div>
+  <h1>Site not found</h1>
+  <p>There's no Relddo site at this address.</p>
+  <div class="addr" id="addr" hidden></div>
+  <ul>
+    <li>Check the link for typos.</li>
+    <li>The site may be private, not deployed yet, or deleted.</li>
+    <li>The owner may have renamed it.</li>
+  </ul>
+  <div class="row">
+    <a class="btn pri" id="home" href="./">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Go to Relddo</a>
+    <a class="btn" id="explore" href="./#/explore">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore sites</a>
+  </div>
+</main>
+<footer>Relddo · <a id="terms" href="./#/terms">Terms</a> · <a id="privacy" href="./#/privacy">Privacy</a></footer>
+<script>
+(function(){
+  // Works at relddo.pages.dev/ and at pluscore.github.io/Relddo/
+  var base='/';
+  if(/\.github\.io$/i.test(location.hostname)){var s=location.pathname.split('/')[1];if(s&&s!=='error.html')base='/'+s+'/'}
+  if(location.protocol==='file:')base='./';
+  document.getElementById('home').href=base;
+  document.getElementById('explore').href=base+'#/explore';
+  document.getElementById('terms').href=base+'#/terms';
+  document.getElementById('privacy').href=base+'#/privacy';
+  var logo=document.getElementById('logo');logo.src=base+'icon-192.png';
+  logo.onerror=function(){var d=document.createElement('div');d.className='mark';d.textContent='R';logo.replaceWith(d)};
+  var site=new URLSearchParams(location.search).get('site');
+  if(site){var a=document.getElementById('addr');a.textContent=site.slice(0,200);a.hidden=false}
+})();
+</script>
+</body>
+</html>
